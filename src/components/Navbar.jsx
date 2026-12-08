@@ -7,6 +7,13 @@ export default function Navbar({ activeId }) {
   const [scrolled, setScrolled] = useState(false);
   const menuId = useId();
   const toggleRef = useRef(null);
+  const brandRef = useRef(null);
+  const menuRef = useRef(null);
+
+  const closeMenu = (restoreFocus = true) => {
+    setOpen(false);
+    if (restoreFocus) toggleRef.current?.focus();
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -17,8 +24,18 @@ export default function Navbar({ activeId }) {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
+    // Rend le reste de la page inerte tant que le menu mobile est ouvert.
+    const background = [brandRef.current, document.getElementById('contenu'), document.querySelector('footer')].filter(
+      Boolean,
+    );
+    background.forEach((el) => {
+      el.inert = open;
+    });
     return () => {
       document.body.style.overflow = '';
+      background.forEach((el) => {
+        el.inert = false;
+      });
     };
   }, [open]);
 
@@ -26,8 +43,27 @@ export default function Navbar({ activeId }) {
     if (!open) return undefined;
     const onKey = (event) => {
       if (event.key === 'Escape') {
-        setOpen(false);
-        toggleRef.current?.focus();
+        event.preventDefault();
+        closeMenu();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      // Piège le focus entre le bouton et les liens du menu.
+      const links = Array.from(menuRef.current?.querySelectorAll('a[href]') ?? []);
+      const focusables = [toggleRef.current, ...links].filter(Boolean);
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (!focusables.includes(active)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener('keydown', onKey);
@@ -43,6 +79,15 @@ export default function Navbar({ activeId }) {
   }, []);
 
   return (
+    <>
+    {open ? (
+      <div
+        className="fixed inset-0 z-40 bg-black/75 lg:hidden"
+        aria-hidden="true"
+        onClick={() => closeMenu()}
+      />
+    ) : null}
+
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-5">
       <a
         href="#contenu"
@@ -57,7 +102,7 @@ export default function Navbar({ activeId }) {
           scrolled || open ? 'border-white/10 bg-[#070a12]/80 backdrop-blur-xl' : 'border-white/10 bg-white/[0.04] backdrop-blur-md'
         }`}
       >
-        <a href="#accueil" className="font-display text-sm font-bold tracking-tight text-white">
+        <a ref={brandRef} href="#accueil" className="font-display text-sm font-bold tracking-tight text-white">
           {site.brand.split('.')[0]}
           <span className="text-accent">.dev</span>
         </a>
@@ -102,6 +147,7 @@ export default function Navbar({ activeId }) {
       {open ? (
         <div
           id={menuId}
+          ref={menuRef}
           className="mx-auto mt-2 max-w-6xl rounded-3xl border border-white/10 bg-[#070a12] p-4 shadow-2xl shadow-black/60 lg:hidden"
         >
           <div className="flex flex-col gap-1">
@@ -113,7 +159,7 @@ export default function Navbar({ activeId }) {
                   href={item.href}
                   aria-current={current ? 'true' : undefined}
                   className={`rounded-2xl px-4 py-3 text-base ${current ? 'bg-white text-ink' : 'text-white'}`}
-                  onClick={() => setOpen(false)}
+                  onClick={() => closeMenu(false)}
                 >
                   {item.label}
                 </a>
@@ -123,5 +169,6 @@ export default function Navbar({ activeId }) {
         </div>
       ) : null}
     </header>
+    </>
   );
 }
