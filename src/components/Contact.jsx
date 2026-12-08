@@ -1,7 +1,15 @@
 import { useState } from 'react';
 import { Mail, Send } from 'lucide-react';
 import { site } from '../data/site';
+import CvButton from './CvButton';
 import { Section } from './Section';
+
+function missingLabel(site) {
+  const items = [!site.github && 'GitHub', !site.linkedin && 'LinkedIn', !site.cv && 'le CV'].filter(Boolean);
+  if (items.length === 0) return '';
+  if (items.length === 1) return items[0];
+  return `${items.slice(0, -1).join(', ')} et ${items[items.length - 1]}`;
+}
 
 export default function Contact() {
   const [hint, setHint] = useState(false);
@@ -27,6 +35,12 @@ export default function Contact() {
     >
       <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
         <div className="space-y-3">
+          {missingLabel(site) ? (
+            <p className="rounded-2xl border border-dashed border-white/15 px-4 py-3 text-sm text-slate-300">
+              TODO : ajouter {missingLabel(site)}.
+            </p>
+          ) : null}
+          <CvButton className="glass lift inline-flex items-center gap-3 rounded-3xl px-5 py-4 text-sm text-white" />
           <a
             href={`mailto:${site.email}`}
             className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4"
@@ -35,21 +49,31 @@ export default function Contact() {
               <Mail size={18} />
             </span>
             <span>
-              <span className="block text-xs uppercase tracking-[0.2em] text-slate-500">Email</span>
+              <span className="block text-xs uppercase tracking-[0.2em] text-slate-400">Email</span>
               <span className="break-all text-sm text-white">{site.email}</span>
             </span>
           </a>
           {site.github ? (
-            <a href={site.github} className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4">
-              <span className="grid h-10 w-10 place-items-center rounded-2xl bg-accent/15 text-sm font-bold text-accent">
+            <a
+              href={site.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4"
+            >
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-accent/15 text-sm font-semibold text-accent">
                 GH
               </span>
               <span className="text-sm text-white">GitHub</span>
             </a>
           ) : null}
           {site.linkedin ? (
-            <a href={site.linkedin} className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4">
-              <span className="grid h-10 w-10 place-items-center rounded-2xl bg-accent/15 text-sm font-bold text-accent">
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4"
+            >
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-accent/15 text-sm font-semibold text-accent">
                 in
               </span>
               <span className="text-sm text-white">LinkedIn</span>
@@ -60,30 +84,33 @@ export default function Contact() {
         <form onSubmit={onSubmit} className="glass rounded-[1.75rem] p-6 md:p-8">
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block sm:col-span-1">
-              <span className="mb-2 block text-xs uppercase tracking-[0.2em] text-slate-500">Nom</span>
+              <span className="mb-2 block text-xs uppercase tracking-[0.2em] text-slate-400">Nom</span>
               <input
                 required
                 name="name"
-                className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-accent/50"
+                autoComplete="name"
+                className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-white transition focus:border-accent/60"
               />
             </label>
             <label className="block sm:col-span-1">
-              <span className="mb-2 block text-xs uppercase tracking-[0.2em] text-slate-500">Sujet</span>
+              <span className="mb-2 block text-xs uppercase tracking-[0.2em] text-slate-400">Sujet</span>
               <input
                 required
                 name="subject"
-                defaultValue="Stage backend / cybersécurité"
-                className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-accent/50"
+                autoComplete="off"
+                defaultValue="Stage cybersécurité"
+                className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-white transition focus:border-accent/60"
               />
             </label>
           </div>
           <label className="mt-4 block">
-            <span className="mb-2 block text-xs uppercase tracking-[0.2em] text-slate-500">Message</span>
+            <span className="mb-2 block text-xs uppercase tracking-[0.2em] text-slate-400">Message</span>
             <textarea
               required
               name="message"
               rows={5}
-              className="w-full resize-y rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition focus:border-accent/50"
+              autoComplete="off"
+              className="w-full resize-y rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-white transition focus:border-accent/60"
             />
           </label>
           <button
@@ -93,9 +120,9 @@ export default function Contact() {
             Envoyer le message
             <Send size={15} />
           </button>
-          {hint ? (
-            <p className="mt-3 text-xs text-slate-500">Si rien ne s&apos;ouvre, écrivez directement à {site.email}.</p>
-          ) : null}
+          <p className={hint ? 'mt-3 text-sm text-slate-300' : 'sr-only'} role="status">
+            {hint ? `Si rien ne s’ouvre, écrivez directement à ${site.email}.` : ''}
+          </p>
         </form>
       </div>
     </Section>
