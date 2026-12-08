@@ -1,15 +1,20 @@
+import useReveal from '../hooks/useReveal';
+import { sectionNumber } from '../data/site';
+
 export function Section({ id, kicker, title, intro, children }) {
+  const ref = useReveal();
+  const number = sectionNumber(id);
+
   return (
     <section id={id} className="relative scroll-mt-20 py-20 md:py-28">
-      <div className="mx-auto max-w-page px-5 md:px-8">
+      <div ref={ref} data-reveal="shown" className="mx-auto max-w-page px-5 md:px-8">
         {kicker ? (
-          <p className="font-mono text-label font-medium uppercase text-signal">{kicker}</p>
+          <p className="flex items-baseline gap-3 font-mono text-label font-medium uppercase text-muted">
+            {number ? <span className="text-signal">{number}</span> : null}
+            <span>{kicker}</span>
+          </p>
         ) : null}
-        {title ? (
-          <h2 className="mt-3 max-w-2xl text-h2 text-text">
-            {title}
-          </h2>
-        ) : null}
+        {title ? <h2 className="mt-3 max-w-2xl text-h2 text-text">{title}</h2> : null}
         {intro ? <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted md:text-lg">{intro}</p> : null}
         <div className={title || intro ? 'mt-10 md:mt-14' : ''}>{children}</div>
       </div>
@@ -17,10 +22,27 @@ export function Section({ id, kicker, title, intro, children }) {
   );
 }
 
-export function Pill({ children, className = '' }) {
-  return (
-    <span className={`rounded-badge border border-line bg-surface-2 px-2.5 py-1 font-mono text-xs text-muted ${className}`}>
+// Étiquette d’outil. `href` la relie à sa preuve ; `status` (ex. « en cours ») affiche un marqueur ambre.
+export function Pill({ children, href, status, className = '' }) {
+  const base = `inline-flex items-center gap-1.5 rounded-badge border border-line bg-surface-2 px-2.5 py-1 font-mono text-xs text-muted ${className}`;
+  const content = (
+    <>
+      {status ? <span className="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true" /> : null}
       {children}
-    </span>
+      {status ? <span className="sr-only"> ({status})</span> : null}
+    </>
   );
+  if (href) {
+    const external = /^https?:\/\//i.test(href);
+    return (
+      <a
+        href={href}
+        className={`${base} transition hover:border-signal/40 hover:text-text`}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
+        {content}
+      </a>
+    );
+  }
+  return <span className={base}>{content}</span>;
 }

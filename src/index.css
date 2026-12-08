@@ -118,6 +118,18 @@
   );
 }
 
+/* Révélation des sections, une seule fois (voir useReveal) */
+[data-reveal] {
+  transition:
+    opacity 0.4s ease-out,
+    transform 0.4s ease-out;
+}
+
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
 /* Apparition échelonnée : le contenu reste visible sans JavaScript */
 .rise {
   animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -166,5 +178,11 @@
   .rise,
   .caret::after {
     animation: none;
+  }
+
+  [data-reveal] {
+    transition: none;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
