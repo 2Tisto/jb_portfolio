@@ -1,5 +1,6 @@
-import { ArrowUpRight, Download, Mail } from 'lucide-react';
+import { ArrowUpRight, Mail } from 'lucide-react';
 import { highlights, site } from '../data/site';
+import CvButton from './CvButton';
 import Typewriter from './Typewriter';
 
 export default function Hero() {
@@ -9,7 +10,7 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-0 dots opacity-40" aria-hidden="true" />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 md:min-h-[calc(100vh-7rem)] md:grid-cols-[1.15fr_0.85fr] md:gap-12 md:px-8 md:pb-24 lg:gap-16">
-        <div>
+        <div className="rise">
           <div className="flex flex-wrap items-center gap-2">
             <p className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
               <span className="h-1.5 w-1.5 rounded-full bg-accent motion-safe:animate-pulse" aria-hidden="true" />
@@ -49,43 +50,44 @@ export default function Hero() {
               <Mail size={16} aria-hidden="true" />
               Me contacter
             </a>
-            {site.cv ? (
-              <a
-                href={site.cv}
-                className="inline-flex items-center gap-2 px-2 text-sm text-slate-300 hover:text-white"
-              >
-                <Download size={16} aria-hidden="true" />
-                Télécharger mon CV
-              </a>
-            ) : null}
+            <CvButton className="inline-flex items-center gap-2 px-2 text-sm text-slate-300 hover:text-white" />
           </div>
         </div>
 
-        <aside aria-label="En bref" className="relative">
+        <aside aria-label="En bref" className="rise relative">
           <div
-            className="absolute -inset-px rounded-[2rem] bg-gradient-to-br from-accent/45 via-white/10 to-accent-2/35"
+            className="absolute -inset-px rounded-[1.4rem] bg-gradient-to-br from-accent/40 via-white/10 to-accent-2/30"
             aria-hidden="true"
           />
-          <div className="relative rounded-[2rem] bg-[#070a12]/90 p-6 sm:p-8">
-            {site.portrait ? (
-              <img
-                src={site.portrait}
-                alt={`Portrait de ${site.name}`}
-                className="mb-6 aspect-[4/3] w-full rounded-2xl object-cover"
-              />
-            ) : null}
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">En bref</p>
-            <dl className="mt-2">
-              {highlights.map((item) => (
-                <div
-                  key={item.label}
-                  className="flex items-baseline justify-between gap-4 border-b border-white/10 py-3.5 last:border-b-0"
-                >
-                  <dt className="text-xs uppercase tracking-[0.16em] text-slate-400">{item.label}</dt>
-                  <dd className="text-right text-sm font-medium text-white">{item.value}</dd>
-                </div>
-              ))}
-            </dl>
+          <div className="relative overflow-hidden rounded-[1.35rem] bg-[#05070d]/95">
+            <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+              <span className="h-2.5 w-2.5 rounded-full bg-white/15" aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rounded-full bg-white/15" aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rounded-full bg-accent/70" aria-hidden="true" />
+              <span className="ml-2 font-mono text-xs text-slate-400">session</span>
+            </div>
+            <div className="terminal-scan px-5 py-6 sm:px-7 sm:py-7">
+              {site.portrait ? (
+                <img
+                  src={site.portrait}
+                  alt={`Portrait de ${site.name}`}
+                  className="mb-5 aspect-[4/3] w-full rounded-xl object-cover"
+                />
+              ) : null}
+              <p className="font-mono text-xs text-accent">$ cat en-bref</p>
+              <dl className="mt-4 space-y-3">
+                {highlights.map((item) => (
+                  <div key={item.label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-sm">
+                    <dt className="text-slate-400">{item.label.toLowerCase()}</dt>
+                    <dd className="text-white">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-5 font-mono text-sm text-slate-300">
+                ${' '}
+                <span className="cursor-blink text-accent" aria-hidden="true" />
+              </p>
+            </div>
           </div>
         </aside>
       </div>

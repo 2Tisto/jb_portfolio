@@ -16,6 +16,9 @@
 
   body {
     @apply m-0 bg-ink font-sans text-slate-300 antialiased;
+    background-image:
+      radial-gradient(820px 420px at 100% -10%, rgba(62, 224, 168, 0.07), transparent 55%),
+      radial-gradient(680px 380px at -10% 20%, rgba(124, 140, 255, 0.06), transparent 50%);
   }
 
   ::selection {
@@ -56,6 +59,24 @@
   @apply -translate-y-1 border-accent/35 shadow-[0_24px_60px_-28px_rgba(62,224,168,0.45)];
 }
 
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.terminal-scan {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.035) 0px,
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.rise {
+  animation: rise 0.7s ease both;
+}
+
 .cursor-blink::after {
   content: "|";
   margin-left: 1px;
@@ -65,6 +86,17 @@
 @keyframes blink {
   50% {
     opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -78,7 +110,8 @@
     transform: none;
   }
 
-  .cursor-blink::after {
+  .cursor-blink::after,
+  .rise {
     animation: none;
   }
 }

@@ -1,7 +1,15 @@
 import { useState } from 'react';
 import { Mail, Send } from 'lucide-react';
 import { site } from '../data/site';
+import CvButton from './CvButton';
 import { Section } from './Section';
+
+function missingLabel(site) {
+  const items = [!site.github && 'GitHub', !site.linkedin && 'LinkedIn', !site.cv && 'le CV'].filter(Boolean);
+  if (items.length === 0) return '';
+  if (items.length === 1) return items[0];
+  return `${items.slice(0, -1).join(', ')} et ${items[items.length - 1]}`;
+}
 
 export default function Contact() {
   const [hint, setHint] = useState(false);
@@ -27,11 +35,12 @@ export default function Contact() {
     >
       <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
         <div className="space-y-3">
-          {!site.github && !site.linkedin && !site.cv ? (
+          {missingLabel(site) ? (
             <p className="rounded-2xl border border-dashed border-white/15 px-4 py-3 text-sm text-slate-300">
-              TODO : ajouter GitHub, LinkedIn et le CV.
+              TODO : ajouter {missingLabel(site)}.
             </p>
           ) : null}
+          <CvButton className="glass lift inline-flex items-center gap-3 rounded-3xl px-5 py-4 text-sm text-white" />
           <a
             href={`mailto:${site.email}`}
             className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4"

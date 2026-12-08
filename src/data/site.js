@@ -5,14 +5,14 @@ export const site = {
   short: 'JB',
   brand: 'JB.dev',
   email: 'jeanbaptistevignonfodo@gmail.com',
-  role: 'Cybersécurité — objectif pentester',
+  role: 'Cybersécurité — objectif Red Team',
   availability: 'Disponible pour un stage — 2026',
   location: 'Bénin',
   // TODO: URL du profil GitHub
   github: '',
   // TODO: URL du profil LinkedIn
   linkedin: '',
-  // TODO: lien ou fichier du CV
+  // Chemin du CV, par exemple "/cv.pdf" (fichier dans public/) ou une URL. Vide = bouton masqué.
   cv: '',
   // TODO: portrait, s’il doit apparaître
   portrait: '',
@@ -26,7 +26,7 @@ export const about = {
     'Je construis ma pratique autour de la sécurité : comprendre un système, le tester, puis le durcir. Le diplôme de licence n’est pas encore obtenu.',
   paragraphs: [
     'Je m’intéresse aux systèmes qui tiennent sous contrainte — trafic, sessions, chiffrement. Moins de jargon, plus d’outils qui servent vraiment.',
-    'Je me destinais d’abord aux rôles de SOC et d’analyste sécurité. Aujourd’hui, je vise les métiers du pentest.',
+    'Je me destinais d’abord aux rôles de SOC et d’analyste sécurité. Aujourd’hui, je vise la Red Team : la sécurité offensive. Le pentest reste une compétence liée.',
     'Je cherche un stage en 2026, au contact d’une équipe exigeante. Ensuite, je prévois un master en cybersécurité.',
   ],
 };
@@ -39,7 +39,7 @@ export const facts = [
 ];
 
 export const highlights = [
-  { label: 'Objectif', value: 'Pentester' },
+  { label: 'Objectif', value: 'Red Team' },
   { label: 'Spécialités', value: 'OSINT · Cryptographie' },
   { label: 'En appui', value: 'Web · IA' },
   { label: 'Lieu', value: 'Bénin' },
@@ -48,8 +48,8 @@ export const highlights = [
 export const skills = [
   {
     name: 'Cybersécurité',
-    hint: 'Axe principal : tester, comprendre, durcir. OSINT et cryptographie au centre.',
-    items: ['OSINT', 'AES / RSA', 'OWASP', 'Audit réseau', 'Linux'],
+    hint: 'OSINT et cryptographie au centre. Le pentest est une compétence liée ; l’objectif est la Red Team.',
+    items: ['OSINT', 'Pentest', 'AES / RSA', 'OWASP', 'Audit réseau', 'Linux'],
   },
   {
     name: 'Java / Spring',
@@ -68,27 +68,46 @@ export const skills = [
   },
 ];
 
-// TODO: ajouter un lien (dépôt ou démo) sur chaque projet lorsqu’il existe. Ne pas inventer d’URL.
+// Chaque projet : repo, demo, writeup et learned restent vides tant qu’il n’y a pas de fait réel.
+// TODO: dépôts, démos, write-ups, et une phrase « retenu » seulement si elle est vraie.
 export const projects = [
   {
     id: '01',
     title: 'Packet sniffer C++',
     desc: 'Capture et décodage de paquets TCP/IP en temps réel, pour voir ce qui circule vraiment sur un lien.',
+    learned: '',
     tags: ['C++', 'Sockets', 'Réseau'],
+    repo: '',
+    demo: '',
+    writeup: '',
   },
   {
     id: '02',
     title: 'Auth centralisée Java',
     desc: 'Authentification avec chiffrement et protections contre la force brute — un vrai exercice d’architecture.',
+    learned: '',
     tags: ['Java', 'Spring', 'JWT'],
+    repo: '',
+    demo: '',
+    writeup: '',
   },
   {
     id: '03',
     title: 'Scanner PHP',
     desc: 'Scan automatisé (SQLi, LFI) pour des audits internes : lire une app comme un attaquant, puis la corriger.',
+    learned: '',
     tags: ['PHP', 'Sécurité', 'OWASP'],
+    repo: '',
+    demo: '',
+    writeup: '',
   },
 ];
+
+// { title, category, date, tags: [], href } — laisser [] pour l’état vide. Ne pas inventer d’entrée.
+export const certifications = [];
+
+// { title, category, date, tags: [], href } — laisser [] pour l’état vide. Ne pas inventer d’entrée.
+export const writeups = [];
 
 export const nextSteps = [
   'Des APIs de production : auth, limites, observabilité.',
@@ -101,5 +120,7 @@ export const nav = [
   { href: '#apropos', label: 'À propos' },
   { href: '#competences', label: 'Compétences' },
   { href: '#projets', label: 'Projets' },
+  { href: '#certificats', label: 'Certificats' },
+  { href: '#writeups', label: 'Write-ups' },
   { href: '#contact', label: 'Contact' },
 ];

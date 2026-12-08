@@ -5,9 +5,10 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Expertises from './components/Expertises';
 import Projects from './components/Projects';
+import Entries from './components/Entries';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import { nav } from './data/site';
+import { certifications, nav, writeups } from './data/site';
 
 function App() {
   const [activeId, setActiveId] = useState('accueil');
@@ -45,6 +46,22 @@ function App() {
         <About />
         <Expertises />
         <Projects />
+        <Entries
+          id="certificats"
+          kicker="Certificats & CTF"
+          title="Ce que je pourrai faire vérifier."
+          intro="Les certificats et les CTF seront listés ici, avec un lien quand il existe."
+          items={certifications}
+          empty="Aucun certificat ni CTF n’est publié pour l’instant."
+        />
+        <Entries
+          id="writeups"
+          kicker="Write-ups"
+          title="Notes de résolution."
+          intro="Les comptes rendus seront publiés ici : titre, catégorie, date, tags et lien."
+          items={writeups}
+          empty="Aucun write-up n’est publié pour l’instant."
+        />
         <Contact />
       </main>
       <Footer />
