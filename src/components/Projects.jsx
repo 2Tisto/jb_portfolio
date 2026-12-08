@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import { nextSteps, projects } from '../data/site';
+import { projects } from '../data/site';
 import { Pill, Section } from './Section';
 
 const links = [
@@ -96,16 +96,6 @@ export default function Projects() {
         })}
       </div>
 
-      <div className="glass mt-10 rounded-card p-6 md:p-8">
-        <h3 className="text-h3 text-text">Ce que je construis ensuite</h3>
-        <ul className="mt-5 grid gap-3 md:grid-cols-3">
-          {nextSteps.map((item) => (
-            <li key={item} className="rounded-btn border border-line bg-surface-2 px-4 py-4 text-[15px] leading-relaxed text-text">
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
     </Section>
   );
 }

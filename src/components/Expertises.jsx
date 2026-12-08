@@ -34,7 +34,7 @@ export default function Expertises() {
                   const tool = typeof item === 'string' ? { label: item } : item;
                   return (
                     <li key={tool.label}>
-                      <Pill href={tool.href} status={tool.status}>
+                      <Pill href={tool.proof} status={tool.proof ? undefined : 'en cours'}>
                         {tool.label}
                       </Pill>
                     </li>

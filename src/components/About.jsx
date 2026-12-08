@@ -15,7 +15,7 @@ export default function About() {
           <div className="glass rounded-card p-6">
             <p className="font-mono text-label font-medium uppercase text-muted">Fiche</p>
             <dl className="mt-4 font-mono text-[15px] leading-relaxed">
-              {facts.map((fact) => (
+              {facts.filter((fact) => fact.value).map((fact) => (
                 <div
                   key={fact.label}
                   className="grid grid-cols-[7.5rem_1fr] gap-x-3 border-b border-line/70 py-2.5 last:border-b-0 last:pb-0 first:pt-0"

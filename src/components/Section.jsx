@@ -6,7 +6,7 @@ export function Section({ id, kicker, title, intro, children }) {
   const number = sectionNumber(id);
 
   return (
-    <section id={id} className="relative scroll-mt-20 py-20 md:py-28">
+    <section id={id} className="relative scroll-mt-20 py-20">
       <div ref={ref} data-reveal="shown" className="mx-auto max-w-page px-5 md:px-8">
         {kicker ? (
           <p className="flex items-baseline gap-3 font-mono text-label font-medium uppercase text-muted">
@@ -16,20 +16,24 @@ export function Section({ id, kicker, title, intro, children }) {
         ) : null}
         {title ? <h2 className="mt-3 max-w-2xl text-h2 text-text">{title}</h2> : null}
         {intro ? <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted md:text-lg">{intro}</p> : null}
-        <div className={title || intro ? 'mt-10 md:mt-14' : ''}>{children}</div>
+        <div className={title || intro ? 'mt-8 md:mt-10' : ''}>{children}</div>
       </div>
     </section>
   );
 }
 
-// Étiquette d’outil. `href` la relie à sa preuve ; `status` (ex. « en cours ») affiche un marqueur ambre.
+// Étiquette d’outil. `href` la relie à sa preuve ; `status` (ex. « en cours ») affiche un marqueur texte ambre.
 export function Pill({ children, href, status, className = '' }) {
   const base = `inline-flex items-center gap-1.5 rounded-badge border border-line bg-surface-2 px-2.5 py-1 font-mono text-xs text-muted ${className}`;
   const content = (
     <>
-      {status ? <span className="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true" /> : null}
       {children}
-      {status ? <span className="sr-only"> ({status})</span> : null}
+      {status ? (
+        <span className="inline-flex items-center gap-1 text-[11px] text-amber">
+          <span aria-hidden="true">·</span>
+          {status}
+        </span>
+      ) : null}
     </>
   );
   if (href) {

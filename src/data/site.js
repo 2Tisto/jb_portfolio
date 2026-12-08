@@ -34,10 +34,11 @@ export const about = {
     'Je pratique uniquement sur des labs, des CTF ou des systèmes pour lesquels j’ai une autorisation explicite.',
 };
 
+// Fiche « À propos » : uniquement des informations absentes du terminal du hero.
+// Une valeur vide masque la ligne (établissement non renseigné).
 export const facts = [
-  { label: 'Formation', value: 'Licence en cours (3e année)' },
   { label: 'Filière', value: 'Informatique et télécommunications' },
-  { label: 'Orientation', value: 'Red Team' },
+  { label: 'Établissement', value: '' },
   { label: 'Ensuite', value: 'Master en cybersécurité' },
 ];
 
@@ -49,26 +50,28 @@ export const profile = [
   { key: 'éthique', value: 'labs, CTF, systèmes autorisés' },
 ];
 
+// Compétences : chaque étiquette est { label, proof }. `proof` = URL d’une preuve (dépôt, write-up…) :
+// si elle est vide, l’étiquette porte le marqueur « en cours » et n’est pas un lien.
 export const skills = [
   {
     name: 'Cybersécurité',
     hint: 'Orientation Red Team : tests d’intrusion, bonnes pratiques OWASP et audit réseau.',
-    items: ['Test d’intrusion', 'OWASP', 'Audit réseau', 'Linux'],
+    items: [{ label: 'Test d’intrusion', proof: '' }, { label: 'OWASP', proof: '' }, { label: 'Audit réseau', proof: '' }, { label: 'Linux', proof: '' }],
   },
   {
     name: 'Java / Spring',
     hint: 'Services, authentification, persistance.',
-    items: ['Spring Security', 'Multithreading', 'Hibernate', 'JWT'],
+    items: [{ label: 'Spring Security', proof: '' }, { label: 'Multithreading', proof: '' }, { label: 'Hibernate', proof: '' }, { label: 'JWT', proof: '' }],
   },
   {
     name: 'PHP / Laravel',
     hint: 'API web et bonnes pratiques de sécurité applicative.',
-    items: ['Laravel', 'Secure coding', 'CSRF / XSS', 'MySQL'],
+    items: [{ label: 'Laravel', proof: '' }, { label: 'Secure coding', proof: '' }, { label: 'CSRF / XSS', proof: '' }, { label: 'MySQL', proof: '' }],
   },
   {
     name: 'C++ & réseau',
     hint: 'Programmation proche du réseau et de la mémoire.',
-    items: ['Sockets', 'TCP/IP', 'Pointeurs', 'Gestion mémoire'],
+    items: [{ label: 'Sockets', proof: '' }, { label: 'TCP/IP', proof: '' }, { label: 'Pointeurs', proof: '' }, { label: 'Gestion mémoire', proof: '' }],
   },
 ];
 
@@ -116,11 +119,6 @@ export const certifications = [];
 // Write-ups : { title, category, date, tags: [], href }. Tableau vide = section et lien de menu masqués.
 export const writeups = [];
 
-export const nextSteps = [
-  'Des APIs de production : authentification, limites, observabilité.',
-  'Des audits web OWASP sur des applications réelles, avec autorisation.',
-  'Plus de C++ réseau et de Linux.',
-];
 
 const allNav = [
   { href: '#accueil', label: 'Accueil' },
