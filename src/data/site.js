@@ -51,7 +51,7 @@ export const profile = [
 ];
 
 // Compétences : chaque étiquette est { label, proof }. `proof` = URL d’une preuve (dépôt, write-up…) :
-// si elle est vide, l’étiquette porte le marqueur « en cours » et n’est pas un lien.
+// si elle est vide, l’étiquette n’est pas un lien et la section affiche une légende « En cours de consolidation ».
 export const skills = [
   {
     name: 'Cybersécurité',

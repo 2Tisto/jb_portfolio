@@ -1,7 +1,7 @@
 import useReveal from '../hooks/useReveal';
 import { sectionNumber } from '../data/site';
 
-export function Section({ id, kicker, title, intro, children }) {
+export function Section({ id, kicker, title, intro, note, children }) {
   const ref = useReveal();
   const number = sectionNumber(id);
 
@@ -16,7 +16,8 @@ export function Section({ id, kicker, title, intro, children }) {
         ) : null}
         {title ? <h2 className="mt-3 max-w-2xl text-h2 text-text">{title}</h2> : null}
         {intro ? <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted md:text-lg">{intro}</p> : null}
-        <div className={title || intro ? 'mt-8 md:mt-10' : ''}>{children}</div>
+        {note ? <p className="mt-3 max-w-2xl font-mono text-xs leading-relaxed text-amber">{note}</p> : null}
+        <div className={title || intro || note ? 'mt-8 md:mt-10' : ''}>{children}</div>
       </div>
     </section>
   );

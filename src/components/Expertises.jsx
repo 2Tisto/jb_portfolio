@@ -9,6 +9,11 @@ const icons = {
   'C++ & réseau': Network,
 };
 
+// Une seule légende pour toute la section, affichée tant qu’au moins une étiquette n’a pas de preuve.
+const hasUnproven = skills.some((skill) =>
+  skill.items.some((item) => !(typeof item === 'string' ? '' : item.proof)),
+);
+
 export default function Expertises() {
   return (
     <Section
@@ -16,6 +21,11 @@ export default function Expertises() {
       kicker="Compétences"
       title="Ce que je pratique."
       intro="La cybersécurité est au centre. Le développement web et le C++ réseau me servent à la pratiquer et à construire mes outils."
+      note={
+        hasUnproven
+          ? 'En cours de consolidation : chaque compétence deviendra un lien vers sa preuve dès qu’elle sera publique.'
+          : undefined
+      }
     >
       <div className="grid gap-4 md:grid-cols-2">
         {skills.map((skill) => {
@@ -34,7 +44,7 @@ export default function Expertises() {
                   const tool = typeof item === 'string' ? { label: item } : item;
                   return (
                     <li key={tool.label}>
-                      <Pill href={tool.proof} status={tool.proof ? undefined : 'en cours'}>
+                      <Pill href={tool.proof}>
                         {tool.label}
                       </Pill>
                     </li>
