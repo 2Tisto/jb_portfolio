@@ -27,6 +27,11 @@ export default function Contact() {
     >
       <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
         <div className="space-y-3">
+          {!site.github && !site.linkedin && !site.cv ? (
+            <p className="rounded-2xl border border-dashed border-white/15 px-4 py-3 text-sm text-slate-300">
+              TODO : ajouter GitHub, LinkedIn et le CV.
+            </p>
+          ) : null}
           <a
             href={`mailto:${site.email}`}
             className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4"
@@ -40,16 +45,26 @@ export default function Contact() {
             </span>
           </a>
           {site.github ? (
-            <a href={site.github} className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4">
-              <span className="grid h-10 w-10 place-items-center rounded-2xl bg-accent/15 text-sm font-bold text-accent">
+            <a
+              href={site.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4"
+            >
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-accent/15 text-sm font-semibold text-accent">
                 GH
               </span>
               <span className="text-sm text-white">GitHub</span>
             </a>
           ) : null}
           {site.linkedin ? (
-            <a href={site.linkedin} className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4">
-              <span className="grid h-10 w-10 place-items-center rounded-2xl bg-accent/15 text-sm font-bold text-accent">
+            <a
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4"
+            >
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-accent/15 text-sm font-semibold text-accent">
                 in
               </span>
               <span className="text-sm text-white">LinkedIn</span>
@@ -74,7 +89,7 @@ export default function Contact() {
                 required
                 name="subject"
                 autoComplete="off"
-                defaultValue="Stage backend / cybersécurité"
+                defaultValue="Stage cybersécurité"
                 className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-white transition focus:border-accent/60"
               />
             </label>

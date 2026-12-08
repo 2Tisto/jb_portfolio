@@ -7,7 +7,7 @@ export default function Projects() {
       id="projets"
       kicker="Projets"
       title="Des réalisations concrètes."
-      intro="Trois projets pour comprendre le trafic, protéger l’accès, et chercher les failles avant qu’elles ne le soient."
+      intro="Trois projets pour comprendre le trafic, protéger l’accès, et chercher les failles en premier."
     >
       <div className="grid gap-4 md:grid-cols-3">
         {projects.map((project) => (
@@ -34,6 +34,10 @@ export default function Projects() {
           ))}
         </ul>
       </div>
+
+      <p className="mt-6 rounded-2xl border border-dashed border-white/15 px-4 py-3 text-sm text-slate-300">
+        TODO : liens vers les dépôts ou les démos de ces projets.
+      </p>
     </Section>
   );
 }

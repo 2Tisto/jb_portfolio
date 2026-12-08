@@ -1,20 +1,25 @@
-import { Code2, Lock, Network, Server } from 'lucide-react';
+import { Code2, Network, Server, Shield } from 'lucide-react';
 import { skills } from '../data/site';
 import { Pill, Section } from './Section';
 
-const icons = [Server, Lock, Network, Code2];
+const icons = {
+  Cybersécurité: Shield,
+  'Java / Spring': Server,
+  'PHP / Laravel': Code2,
+  'C++ & réseau': Network,
+};
 
 export default function Expertises() {
   return (
     <Section
       id="competences"
       kicker="Compétences"
-      title="Ce que je construis au quotidien."
-      intro="Un socle backend, des bases réseau, et la sécurité comme réflexe — pas comme décoration."
+      title="Ce que je pratique."
+      intro="La cybersécurité est le centre. Le développement web et le C++ réseau sont les bases avec lesquelles je la travaille."
     >
       <div className="grid gap-4 sm:grid-cols-2">
-        {skills.map((skill, i) => {
-          const Icon = icons[i % icons.length];
+        {skills.map((skill) => {
+          const Icon = icons[skill.name] ?? Shield;
           return (
             <article key={skill.name} className="glass lift rounded-[1.75rem] p-6 md:p-7">
               <div className="mb-5 grid h-11 w-11 place-items-center rounded-2xl bg-accent/15 text-accent">
