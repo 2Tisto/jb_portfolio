@@ -27,9 +27,9 @@ function ExternalCard({ href, badge, label, detail }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4"
+      className="glass lift flex items-center gap-3 rounded-card px-5 py-4"
     >
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent/15 text-sm font-semibold text-accent">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-btn bg-accent/15 text-sm font-semibold text-accent">
         {badge}
       </span>
       <span className="min-w-0 flex-1">
@@ -69,7 +69,7 @@ export default function Contact() {
       intro="Le plus simple est de m’écrire directement. Je réponds par email."
     >
       <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="glass rounded-[1.75rem] p-6 md:p-8">
+        <div className="glass rounded-card p-6 md:p-8">
           <p className="text-xs uppercase tracking-[0.2em] text-slate-400">Email</p>
           <p className="mt-3 select-all font-mono text-base text-white sm:text-xl">
             {site.email.includes('@') ? (
@@ -85,7 +85,7 @@ export default function Contact() {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${site.email}`}
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-ink transition hover:brightness-110"
+              className="inline-flex items-center gap-2 rounded-btn bg-signal px-5 py-3 text-sm font-semibold text-ink transition hover:brightness-110"
             >
               <Mail size={16} aria-hidden="true" />
               Écrire un email
@@ -93,7 +93,7 @@ export default function Contact() {
             <button
               type="button"
               onClick={onCopy}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-white/30"
+              className="inline-flex items-center gap-2 rounded-btn border border-line bg-transparent px-5 py-3 text-sm font-semibold text-white transition hover:border-signal/40"
             >
               {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
               {copied ? 'Copié' : 'Copier'}
@@ -108,7 +108,7 @@ export default function Contact() {
         <div className="space-y-3">
           <ExternalCard href={site.github} badge="GH" label="GitHub" detail={site.github.replace(/^https?:\/\//, '')} />
           <ExternalCard href={site.linkedin} badge="in" label="LinkedIn" />
-          <CvButton className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4 text-[15px] font-medium text-white" />
+          <CvButton className="glass lift flex items-center gap-3 rounded-card px-5 py-4 text-[15px] font-medium text-white" />
         </div>
       </div>
     </Section>

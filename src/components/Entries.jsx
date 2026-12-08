@@ -29,7 +29,7 @@ export default function Entries({ id, kicker, title, intro, items }) {
     <Section id={id} kicker={kicker} title={title} intro={intro}>
       <ul className="grid gap-4 md:grid-cols-2">
           {items.map((item) => (
-            <li key={`${item.title}-${item.date || ''}`} className="glass flex flex-col rounded-[1.75rem] p-6">
+            <li key={`${item.title}-${item.date || ''}`} className="glass flex flex-col rounded-card p-6">
               {item.category ? (
                 <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">{item.category}</p>
               ) : null}

@@ -41,6 +41,24 @@ function siteUrl() {
   }
 }
 
+// Précharge la police des titres (Bricolage Grotesque 800, sous-ensemble latin) au build.
+function preloadTitleFont() {
+  return {
+    name: 'preload-title-font',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        const file = Object.keys(ctx.bundle ?? {}).find((name) =>
+          /bricolage-grotesque-latin-800-normal-.*\.woff2$/.test(name),
+        )
+        if (!file) return html
+        const tag = `    <link rel="preload" as="font" type="font/woff2" crossorigin href="/${file}" />\n`
+        return html.replace('  </head>', `${tag}  </head>`)
+      },
+    },
+  }
+}
+
 // Mêmes en-têtes qu’en production (vercel.json) pour `vite preview`.
 const vercel = JSON.parse(readFileSync(new URL('./vercel.json', import.meta.url), 'utf8'))
 const previewHeaders = Object.fromEntries(
@@ -49,6 +67,6 @@ const previewHeaders = Object.fromEntries(
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), siteUrl()],
+  plugins: [react(), tailwindcss(), siteUrl(), preloadTitleFont()],
   preview: { headers: previewHeaders },
 })

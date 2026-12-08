@@ -8,7 +8,7 @@ Site portfolio personnel, en français, d’un étudiant en cybersécurité orie
 - [Vite](https://vite.dev) 8
 - [Tailwind CSS](https://tailwindcss.com) 4
 - [lucide-react](https://lucide.dev) pour les icônes
-- Polices Outfit et Syne hébergées localement via [@fontsource](https://fontsource.org)
+- Polices Bricolage Grotesque, Geist et Geist Mono hébergées localement via [@fontsource](https://fontsource.org)
 
 ## Scripts
 
