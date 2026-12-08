@@ -24,9 +24,7 @@ export default function About() {
               </div>
             ))}
           </div>
-          <p className="mt-3 rounded-2xl border border-dashed border-white/15 px-4 py-3 text-sm text-slate-300">
-            TODO : préciser l’établissement et les dates de la licence.
-          </p>
+          <p className="mt-3 text-sm leading-relaxed text-slate-300">Formation en cours — diplôme pas encore obtenu.</p>
         </div>
       </div>
     </Section>

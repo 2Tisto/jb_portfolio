@@ -36,7 +36,7 @@ export default function Navbar({ activeId }) {
 
   useEffect(() => {
     const onResize = () => {
-      if (window.matchMedia('(min-width: 768px)').matches) setOpen(false);
+      if (window.matchMedia('(min-width: 1024px)').matches) setOpen(false);
     };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
@@ -53,7 +53,7 @@ export default function Navbar({ activeId }) {
 
       <nav
         aria-label="Navigation principale"
-        className={`mx-auto flex max-w-5xl items-center justify-between rounded-full border px-3 py-2 pl-5 shadow-lg shadow-black/20 transition ${
+        className={`mx-auto flex max-w-6xl items-center justify-between rounded-full border px-3 py-2 pl-5 shadow-lg shadow-black/20 transition ${
           scrolled || open ? 'border-white/10 bg-[#070a12]/80 backdrop-blur-xl' : 'border-white/10 bg-white/[0.04] backdrop-blur-md'
         }`}
       >
@@ -62,7 +62,7 @@ export default function Navbar({ activeId }) {
           <span className="text-accent">.dev</span>
         </a>
 
-        <div className="hidden items-center gap-1 md:flex">
+        <div className="hidden items-center gap-1 lg:flex">
           {nav.map((item) => {
             const current = activeId === item.href.slice(1);
             return (
@@ -70,7 +70,7 @@ export default function Navbar({ activeId }) {
                 key={item.href}
                 href={item.href}
                 aria-current={current ? 'true' : undefined}
-                className={`rounded-full px-3.5 py-1.5 text-sm transition ${
+                className={`rounded-full px-2.5 py-1.5 text-sm transition lg:px-3 ${
                   current ? 'bg-white text-ink' : 'text-slate-300 hover:text-white'
                 }`}
               >
@@ -80,7 +80,7 @@ export default function Navbar({ activeId }) {
           })}
           <a
             href="#contact"
-            className="ml-2 rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-ink transition hover:brightness-110"
+            className="ml-1 hidden rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-ink transition hover:brightness-110 xl:inline-flex"
           >
             Me contacter
           </a>
@@ -89,7 +89,7 @@ export default function Navbar({ activeId }) {
         <button
           ref={toggleRef}
           type="button"
-          className="grid h-11 w-11 place-items-center rounded-full text-white md:hidden"
+          className="grid h-11 w-11 place-items-center rounded-full text-white lg:hidden"
           aria-expanded={open}
           aria-controls={menuId}
           aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
@@ -102,7 +102,7 @@ export default function Navbar({ activeId }) {
       {open ? (
         <div
           id={menuId}
-          className="mx-auto mt-2 max-w-5xl rounded-3xl border border-white/10 bg-[#070a12]/95 p-4 backdrop-blur-xl md:hidden"
+          className="mx-auto mt-2 max-w-6xl rounded-3xl border border-white/10 bg-[#070a12]/95 p-4 backdrop-blur-xl lg:hidden"
         >
           <div className="flex flex-col gap-1">
             {nav.map((item) => {
