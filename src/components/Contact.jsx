@@ -20,7 +20,7 @@ async function copyText(text) {
   if (!ok) throw new Error('copy failed');
 }
 
-function ExternalCard({ href, badge, label, detail }) {
+function ExternalCard({ href, label, detail }) {
   if (!href) return null;
   return (
     <a
@@ -29,14 +29,11 @@ function ExternalCard({ href, badge, label, detail }) {
       rel="noopener noreferrer"
       className="glass lift flex items-center gap-3 rounded-card px-5 py-4"
     >
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-btn bg-accent/15 text-sm font-semibold text-accent">
-        {badge}
-      </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-medium text-white">{label}</span>
-        {detail ? <span className="block truncate text-sm text-slate-400">{detail}</span> : null}
+        <span className="block text-[15px] font-medium text-text">{label}</span>
+        {detail ? <span className="block truncate font-mono text-sm text-muted">{detail}</span> : null}
       </span>
-      <ExternalLink size={16} className="shrink-0 text-slate-400" aria-hidden="true" />
+      <ExternalLink size={18} strokeWidth={1.5} className="shrink-0 text-muted" aria-hidden="true" />
       <span className="sr-only"> (nouvel onglet)</span>
     </a>
   );
@@ -60,56 +57,53 @@ export default function Contact() {
   }
 
   const copied = status === 'Adresse copiée.';
+  const at = site.email.indexOf('@');
 
   return (
-    <Section
-      id="contact"
-      kicker="Contact"
-      title="Parlons d’un stage ou d’un projet."
-      intro="Le plus simple est de m’écrire directement. Je réponds par email."
-    >
-      <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="glass rounded-card p-6 md:p-8">
-          <p className="text-xs uppercase tracking-[0.2em] text-slate-400">Email</p>
-          <p className="mt-3 select-all font-mono text-base text-white sm:text-xl">
-            {site.email.includes('@') ? (
-              <>
-                {site.email.slice(0, site.email.indexOf('@') + 1)}
-                <wbr />
-                {site.email.slice(site.email.indexOf('@') + 1)}
-              </>
+    <Section id="contact" kicker="Contact" title="Un stage, un échange, une question ?">
+      <div className="glass rounded-card p-6 md:p-10">
+        <p className="font-mono text-label font-medium uppercase text-muted">Email</p>
+        <p className="mt-3 select-all font-mono text-[clamp(1.125rem,4.4vw,2.25rem)] leading-tight text-text">
+          {at > -1 ? (
+            <>
+              {site.email.slice(0, at + 1)}
+              <wbr />
+              {site.email.slice(at + 1)}
+            </>
+          ) : (
+            site.email
+          )}
+        </p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a
+            href={`mailto:${site.email}`}
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-btn bg-signal px-5 text-sm font-semibold text-ink transition hover:brightness-110 sm:w-auto"
+          >
+            <Mail size={18} strokeWidth={1.5} aria-hidden="true" />
+            Écrire un email
+          </a>
+          <button
+            type="button"
+            onClick={onCopy}
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-btn border border-line px-5 text-sm font-semibold text-text transition hover:border-signal/40 sm:w-auto"
+          >
+            {copied ? (
+              <Check size={18} strokeWidth={1.5} aria-hidden="true" />
             ) : (
-              site.email
+              <Copy size={18} strokeWidth={1.5} aria-hidden="true" />
             )}
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${site.email}`}
-              className="inline-flex items-center gap-2 rounded-btn bg-signal px-5 py-3 text-sm font-semibold text-ink transition hover:brightness-110"
-            >
-              <Mail size={16} aria-hidden="true" />
-              Écrire un email
-            </a>
-            <button
-              type="button"
-              onClick={onCopy}
-              className="inline-flex items-center gap-2 rounded-btn border border-line bg-transparent px-5 py-3 text-sm font-semibold text-white transition hover:border-signal/40"
-            >
-              {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-              {copied ? 'Copié' : 'Copier'}
-              <span className="sr-only"> l’adresse email</span>
-            </button>
-          </div>
-          <p className="mt-3 min-h-6 text-[15px] text-slate-300" role="status" aria-live="polite">
-            {status}
-          </p>
+            {copied ? 'Adresse copiée' : 'Copier l’adresse'}
+          </button>
         </div>
+        <p className="mt-3 min-h-6 text-[15px] text-muted" role="status" aria-live="polite">
+          {status}
+        </p>
+      </div>
 
-        <div className="space-y-3">
-          <ExternalCard href={site.github} badge="GH" label="GitHub" detail={site.github.replace(/^https?:\/\//, '')} />
-          <ExternalCard href={site.linkedin} badge="in" label="LinkedIn" />
-          <CvButton className="glass lift flex items-center gap-3 rounded-card px-5 py-4 text-[15px] font-medium text-white" />
-        </div>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ExternalCard href={site.github} label="GitHub" detail={site.github.replace(/^https?:\/\//, '')} />
+        <ExternalCard href={site.linkedin} label="LinkedIn" detail={site.linkedin.replace(/^https?:\/\//, '')} />
+        <CvButton className="glass lift flex items-center gap-3 rounded-card px-5 py-4 text-[15px] font-medium text-text" />
       </div>
     </Section>
   );

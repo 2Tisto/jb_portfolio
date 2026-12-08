@@ -15,6 +15,13 @@ function App() {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
+    // Le contenu est rendu après le chargement : on rejoue le saut vers l’ancre de l’URL.
+    if (window.location.hash) {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+    }
+  }, []);
+
+  useEffect(() => {
     const ids = nav.map((item) => item.href.slice(1));
     const nodes = ids.map((id) => document.getElementById(id)).filter(Boolean);
 
@@ -47,8 +54,8 @@ function App() {
         <Expertises />
         <Projects />
         <Entries
-          id="certificats"
-          kicker="Certificats & CTF"
+          id="preuves"
+          kicker="Preuves"
           title="Certifications et compétitions."
           intro="Certifications obtenues et CTF disputés, avec un lien de vérification quand il existe."
           items={certifications}
@@ -69,7 +76,7 @@ function App() {
           className="fixed bottom-6 right-6 z-40 grid h-11 w-11 place-items-center rounded-btn bg-signal text-ink transition hover:brightness-110"
           aria-label="Retour en haut"
         >
-          <ArrowUp size={18} />
+          <ArrowUp size={18} strokeWidth={1.5} />
         </a>
       ) : null}
     </div>

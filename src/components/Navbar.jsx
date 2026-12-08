@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { nav, site } from '../data/site';
+import { nav, sectionNumber, site } from '../data/site';
 
 export default function Navbar({ activeId }) {
   const [open, setOpen] = useState(false);
@@ -142,7 +142,7 @@ export default function Navbar({ activeId }) {
           className="fixed inset-x-0 bottom-0 top-14 z-40 overflow-y-auto bg-ink px-5 py-6 lg:hidden"
         >
           <ul className="flex flex-col">
-            {nav.map((item, index) => {
+            {nav.map((item) => {
               const current = activeId === item.href.slice(1);
               return (
                 <li key={item.href} className="border-b border-line">
@@ -153,7 +153,7 @@ export default function Navbar({ activeId }) {
                     onClick={() => closeMenu(false)}
                   >
                     <span className="font-mono text-label text-signal" aria-hidden="true">
-                      {String(index + 1).padStart(2, '0')}
+                      {sectionNumber(item.href.slice(1)) || '00'}
                     </span>
                     <span
                       className={`font-display text-3xl font-bold tracking-tight ${current ? 'text-signal' : 'text-text'}`}
