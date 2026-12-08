@@ -17,21 +17,30 @@ export default function Expertises() {
       title="Ce que je pratique."
       intro="La cybersécurité est au centre. Le développement web et le C++ réseau me servent à la pratiquer et à construire mes outils."
     >
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         {skills.map((skill) => {
           const Icon = icons[skill.name] ?? Shield;
           return (
-            <article key={skill.name} className="glass rounded-card p-6 md:p-7">
-              <div className="mb-5 grid h-11 w-11 place-items-center rounded-btn bg-accent/15 text-accent">
-                <Icon size={20} />
+            <article key={skill.name} className="glass rounded-card p-6">
+              <div className="flex items-center gap-3">
+                <span className="grid h-10 w-10 place-items-center rounded-btn border border-line bg-surface-2 text-signal">
+                  <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
+                </span>
+                <h3 className="text-h3 text-text">{skill.name}</h3>
               </div>
-              <h3 className="font-display text-xl font-bold text-white">{skill.name}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-slate-400">{skill.hint}</p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {skill.items.map((item) => (
-                  <Pill key={item}>{item}</Pill>
-                ))}
-              </div>
+              <p className="mt-4 text-[15px] leading-relaxed text-muted">{skill.hint}</p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {skill.items.map((item) => {
+                  const tool = typeof item === 'string' ? { label: item } : item;
+                  return (
+                    <li key={tool.label}>
+                      <Pill href={tool.href} status={tool.status}>
+                        {tool.label}
+                      </Pill>
+                    </li>
+                  );
+                })}
+              </ul>
             </article>
           );
         })}
