@@ -5,10 +5,11 @@ export const site = {
   firstName: 'Jean-Baptiste',
   lastName: 'Vignonfodo',
   name: 'Jean-Baptiste Vignonfodo',
-  short: 'JB',
-  brand: 'JB.dev',
+  short: 'JBV',
+  brand: 'JBV',
   email: 'jeanbaptistevignonfodo@gmail.com',
-  role: 'Étudiant en Informatique & Télécoms (L3), orientation cybersécurité offensive · OSINT, cryptographie · orientation Red\u00a0Team',
+  // Ligne de positionnement unique, reprise partout (hero, titre, métadonnées, image de partage).
+  role: 'Étudiant en Informatique & Télécoms (L3), orientation cybersécurité offensive (Red\u00a0Team)',
   // Fenêtre de stage, par exemple « Disponible pour un stage — été 2027 ». Vide = badge masqué.
   availability: '',
   location: 'Bénin',
@@ -20,7 +21,7 @@ export const site = {
   // Portrait (chemin ou URL). Vide = pas d’image.
   portrait: '',
   summary:
-    'En troisième année de licence Informatique et Télécommunications au Bénin, je me forme à la sécurité offensive : OSINT, cryptographie et techniques Red Team.',
+    'Je m’oriente vers la Red Team, la sécurité offensive : comprendre un système, le tester, puis aider à le durcir.',
 };
 
 export const about = {
@@ -42,18 +43,20 @@ export const facts = [
   { label: 'Ensuite', value: 'Master en cybersécurité' },
 ];
 
-export const highlights = [
-  { label: 'Orientation', value: 'Red Team' },
-  { label: 'Spécialités', value: 'OSINT · Cryptographie' },
-  { label: 'Formation', value: 'Licence en cours (L3)' },
-  { label: 'Lieu', value: 'Bénin' },
+// Lignes du terminal profil.txt du hero (clé : valeur). Faits déjà présents sur le site uniquement.
+export const profile = [
+  { key: 'cible', value: 'Red Team', accent: true },
+  { key: 'focus', value: 'Sécurité offensive' },
+  { key: 'formation', value: 'Licence en cours (L3), Informatique & Télécoms' },
+  { key: 'lieu', value: 'Bénin' },
+  { key: 'éthique', value: 'labs, CTF, systèmes autorisés' },
 ];
 
 export const skills = [
   {
     name: 'Cybersécurité',
-    hint: 'OSINT et cryptographie au centre, test d’intrusion en complément, orientation Red Team.',
-    items: ['OSINT', 'Test d’intrusion', 'AES / RSA', 'OWASP', 'Audit réseau', 'Linux'],
+    hint: 'Orientation Red Team. Notions étudiées : OSINT, cryptographie (AES / RSA).',
+    items: ['Test d’intrusion', 'OWASP', 'Audit réseau', 'Linux'],
   },
   {
     name: 'Java / Spring',
@@ -119,7 +122,7 @@ export const writeups = [];
 export const nextSteps = [
   'Des APIs de production : authentification, limites, observabilité.',
   'Des audits web OWASP sur des applications réelles, avec autorisation.',
-  'Plus de C++ réseau, d’OSINT, de cryptographie et de Linux.',
+  'Plus de C++ réseau et de Linux.',
 ];
 
 const allNav = [
