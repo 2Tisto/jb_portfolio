@@ -8,7 +8,7 @@ export const site = {
   short: 'JB',
   brand: 'JB.dev',
   email: 'jeanbaptistevignonfodo@gmail.com',
-  role: 'Étudiant en cybersécurité (L3) · OSINT, cryptographie · orientation Red Team',
+  role: 'Étudiant en Informatique & Télécoms (L3), orientation cybersécurité offensive · OSINT, cryptographie · orientation Red\u00a0Team',
   // Fenêtre de stage, par exemple « Disponible pour un stage — été 2027 ». Vide = badge masqué.
   availability: '',
   location: 'Bénin',
