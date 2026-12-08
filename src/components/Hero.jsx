@@ -6,7 +6,7 @@ const step = (n) => ({ '--delay': `${n * 80}ms` });
 
 export default function Hero() {
   return (
-    <section id="accueil" className="relative overflow-hidden pb-16 pt-28 md:pb-24 md:pt-32 lg:pt-36">
+    <section id="accueil" className="relative overflow-hidden pb-4 pt-28 md:pb-6 md:pt-32">
       <div className="halo pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div className="relative mx-auto grid max-w-page gap-12 px-5 md:px-8 lg:grid-cols-12 lg:items-center lg:gap-8">
@@ -31,7 +31,7 @@ export default function Hero() {
           </p>
 
           <p className="rise mt-4 max-w-xl text-[17px] leading-relaxed text-text" style={step(3)}>
-            {site.summary}
+            {site.tagline}
           </p>
 
           <div className="rise mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" style={step(4)}>

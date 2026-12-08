@@ -20,16 +20,14 @@ export const site = {
   cv: '',
   // Portrait (chemin ou URL). Vide = pas d’image.
   portrait: '',
-  summary:
-    'Je m’oriente vers la Red Team, la sécurité offensive : comprendre un système, le tester, puis aider à le durcir.',
+  tagline: 'Comprendre un système, le tester, puis aider à le durcir.',
 };
 
+// Trois paragraphes : parcours, méthode, objectif.
 export const about = {
-  lead:
-    'Je construis ma pratique autour de la sécurité : comprendre un système, le tester, puis aider à le durcir.',
   paragraphs: [
-    'Je m’intéresse aux systèmes qui tiennent sous contrainte : trafic réseau, sessions, chiffrement. J’apprends en construisant mes propres outils.',
     'Je me suis d’abord tourné vers les métiers du SOC et de l’analyse de sécurité. Aujourd’hui, je m’oriente vers la Red Team, la sécurité offensive, dont le test d’intrusion fait partie.',
+    'Je m’intéresse aux systèmes qui tiennent sous contrainte : trafic réseau, sessions, authentification. J’apprends en construisant mes propres outils.',
     'Je cherche un stage au sein d’une équipe de sécurité, puis je prévois un master en cybersécurité.',
   ],
   ethics:
@@ -46,7 +44,6 @@ export const facts = [
 // Lignes du terminal profil.txt du hero (clé : valeur). Faits déjà présents sur le site uniquement.
 export const profile = [
   { key: 'cible', value: 'Red Team', accent: true },
-  { key: 'focus', value: 'Sécurité offensive' },
   { key: 'formation', value: 'Licence en cours (L3), Informatique & Télécoms' },
   { key: 'lieu', value: 'Bénin' },
   { key: 'éthique', value: 'labs, CTF, systèmes autorisés' },
@@ -55,7 +52,7 @@ export const profile = [
 export const skills = [
   {
     name: 'Cybersécurité',
-    hint: 'Orientation Red Team. Notions étudiées : OSINT, cryptographie (AES / RSA).',
+    hint: 'Orientation Red Team : tests d’intrusion, bonnes pratiques OWASP et audit réseau.',
     items: ['Test d’intrusion', 'OWASP', 'Audit réseau', 'Linux'],
   },
   {
@@ -93,7 +90,7 @@ export const projects = [
     id: '02',
     title: 'Authentification centralisée Java',
     problem: 'Centraliser l’authentification et limiter les attaques par force brute.',
-    work: 'Service d’authentification avec chiffrement, jetons JWT et protections contre la force brute.',
+    work: 'Service d’authentification avec jetons JWT et protections contre la force brute.',
     stack: ['Java', 'Spring', 'JWT'],
     result: '',
     repo: '',
@@ -113,10 +110,10 @@ export const projects = [
   },
 ];
 
-// { title, category, date, tags: [], href }. Tableau vide = section et lien de menu masqués.
+// Preuves : { status, title, category (plateforme ou événement), date, href }. Tableau vide = section et lien de menu masqués.
 export const certifications = [];
 
-// { title, category, date, tags: [], href }. Tableau vide = section et lien de menu masqués.
+// Write-ups : { title, category, date, tags: [], href }. Tableau vide = section et lien de menu masqués.
 export const writeups = [];
 
 export const nextSteps = [
@@ -130,9 +127,17 @@ const allNav = [
   { href: '#apropos', label: 'À propos' },
   { href: '#competences', label: 'Compétences' },
   { href: '#projets', label: 'Projets' },
-  { href: '#certificats', label: 'Certificats & CTF', show: certifications.length > 0 },
+  { href: '#preuves', label: 'Preuves', show: certifications.length > 0 },
   { href: '#writeups', label: 'Write-ups', show: writeups.length > 0 },
   { href: '#contact', label: 'Contact' },
 ];
 
 export const nav = allNav.filter((item) => item.show !== false);
+
+// Numéro des sections affiché devant chaque titre (01, 02, …), l’accueil n’est pas numéroté.
+const numbered = nav.filter((item) => item.href !== '#accueil').map((item) => item.href.slice(1));
+
+export function sectionNumber(id) {
+  const index = numbered.indexOf(id);
+  return index === -1 ? '' : String(index + 1).padStart(2, '0');
+}
