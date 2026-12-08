@@ -1,16 +1,51 @@
-# React + Vite
+# Portfolio — Jean-Baptiste Vignonfodo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site portfolio personnel, en français, d’un étudiant en cybersécurité orienté Red Team.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [React](https://react.dev) 19
+- [Vite](https://vite.dev) 8
+- [Tailwind CSS](https://tailwindcss.com) 4
+- [lucide-react](https://lucide.dev) pour les icônes
+- Polices Outfit et Syne hébergées localement via [@fontsource](https://fontsource.org)
 
-## React Compiler
+## Scripts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Commande          | Rôle                                              |
+| ----------------- | ------------------------------------------------- |
+| `npm ci`          | Installe les dépendances à partir du lockfile     |
+| `npm run dev`     | Lance le serveur de développement                 |
+| `npm run build`   | Génère le site de production dans `dist/`         |
+| `npm run preview` | Sert le build de `dist/` en local, avec les en-têtes de sécurité de `vercel.json` |
+| `npm run lint`    | Vérifie le code avec ESLint                       |
 
-## Expanding the ESLint configuration
+## Contenu
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Les textes, projets et liens sont centralisés dans `src/data/site.js`. Un champ vide
+(LinkedIn, CV, dépôt, démo, write-up) masque l’élément correspondant. Les sections
+« Certificats & CTF » et « Write-ups » n’apparaissent que si leurs listes contiennent
+des entrées.
+
+## URL publique du site (`SITE_URL`)
+
+L’URL publique sert à l’URL canonique, à `og:url`, aux images de partage
+(en URL absolue), à `robots.txt` et à `sitemap.xml`. Elle se règle uniquement par la
+variable d’environnement `SITE_URL`, lue au moment du build (voir `site.config.js`).
+
+Tant que `SITE_URL` n’est pas définie :
+
+- pas de balise canonique, pas d’`og:url` ni d’URL dans les données structurées ;
+- image de partage en chemin relatif (`/og.png`) ;
+- `robots.txt` sans ligne `Sitemap` ;
+- pas de `sitemap.xml`.
+
+## Déploiement sur Vercel
+
+Le fichier `vercel.json` configure le framework (Vite), la commande de build, le dossier
+de sortie (`dist`) et les en-têtes de sécurité (Content-Security-Policy,
+X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-Frame-Options).
+
+1. Importer le dépôt dans Vercel.
+2. Dans les paramètres du projet, ajouter la variable d’environnement `SITE_URL`
+   avec l’URL publique définitive, puis relancer un déploiement.
