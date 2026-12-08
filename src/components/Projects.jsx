@@ -14,7 +14,7 @@ function ProjectLink({ href, label }) {
   return (
     <a
       href={href}
-      className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
+      className="inline-flex items-center gap-1 text-[15px] font-medium text-accent hover:underline"
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
       {label}
@@ -28,58 +28,73 @@ function ProjectLink({ href, label }) {
   );
 }
 
+function Field({ label, children }) {
+  return (
+    <div>
+      <dt className="font-mono text-xs uppercase tracking-[0.16em] text-accent">{label}</dt>
+      <dd className="mt-1 text-[15px] leading-relaxed text-slate-300">{children}</dd>
+    </div>
+  );
+}
+
 export default function Projects() {
-  const missingLinks = projects.every((project) => !project.repo && !project.demo && !project.writeup);
+  const hasLinks = projects.some((project) => links.some((link) => project[link.key]));
 
   return (
     <Section
       id="projets"
       kicker="Projets"
-      title="Des réalisations concrètes."
-      intro="Trois projets pour comprendre le trafic, protéger l’accès, et chercher les failles en premier."
+      title={hasLinks ? 'Projets et dépôts.' : 'Projets de formation.'}
+      intro={
+        hasLinks
+          ? 'Chaque fiche résume le problème, ce qui a été fait et la stack utilisée, avec un lien quand il existe.'
+          : 'Chaque fiche résume le problème, ce qui a été fait et la stack utilisée. Les dépôts seront ajoutés au fil de leur publication.'
+      }
     >
       <div className="grid gap-4 md:grid-cols-3">
-        {projects.map((project) => (
-          <article key={project.id} className="glass lift flex flex-col rounded-[1.75rem] p-6 md:p-7">
-            <span className="font-mono text-xs tracking-[0.2em] text-accent">[{project.id}]</span>
-            <h3 className="font-display mt-3 text-2xl font-bold text-white">{project.title}</h3>
-            <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-300">{project.desc}</p>
-            {project.learned ? (
-              <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-relaxed text-slate-300">
-                <span className="font-mono text-xs uppercase tracking-[0.16em] text-accent">Retenu</span>
-                <span className="mt-1 block">{project.learned}</span>
-              </p>
-            ) : null}
-            <div className="mt-5 flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <Pill key={tag}>{tag}</Pill>
-              ))}
-            </div>
-            <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">
-              {links.map((link) => (
-                <ProjectLink key={link.key} href={project[link.key]} label={link.label} />
-              ))}
-            </div>
-          </article>
-        ))}
+        {projects.map((project) => {
+          const projectLinks = links.filter((link) => project[link.key]);
+          return (
+            <article key={project.id} className="glass flex flex-col rounded-[1.75rem] p-6 md:p-7">
+              <span className="font-mono text-xs tracking-[0.2em] text-slate-400">[{project.id}]</span>
+              <h3 className="font-display mt-3 text-2xl font-bold text-white">{project.title}</h3>
+              <dl className="mt-4 flex-1 space-y-4">
+                {project.problem ? <Field label="Problème">{project.problem}</Field> : null}
+                {project.work ? <Field label="Réalisation">{project.work}</Field> : null}
+                {project.stack?.length ? (
+                  <div>
+                    <dt className="font-mono text-xs uppercase tracking-[0.16em] text-accent">Stack</dt>
+                    <dd className="mt-2 flex flex-wrap gap-2">
+                      {project.stack.map((tag) => (
+                        <Pill key={tag}>{tag}</Pill>
+                      ))}
+                    </dd>
+                  </div>
+                ) : null}
+                {project.result ? <Field label="Résultat">{project.result}</Field> : null}
+              </dl>
+              {projectLinks.length ? (
+                <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 border-t border-white/10 pt-4">
+                  {projectLinks.map((link) => (
+                    <ProjectLink key={link.key} href={project[link.key]} label={link.label} />
+                  ))}
+                </div>
+              ) : null}
+            </article>
+          );
+        })}
       </div>
 
       <div className="glass mt-10 rounded-[1.75rem] p-6 md:p-8">
         <h3 className="font-display text-xl font-bold text-white">Ce que je construis ensuite</h3>
         <ul className="mt-5 grid gap-3 md:grid-cols-3">
           {nextSteps.map((item) => (
-            <li key={item} className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 text-sm leading-relaxed text-slate-300">
+            <li key={item} className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-4 text-[15px] leading-relaxed text-slate-300">
               {item}
             </li>
           ))}
         </ul>
       </div>
-
-      {missingLinks ? (
-        <p className="mt-6 rounded-2xl border border-dashed border-white/15 px-4 py-3 text-sm text-slate-300">
-          TODO : dépôts, démos et write-ups de ces projets.
-        </p>
-      ) : null}
     </Section>
   );
 }

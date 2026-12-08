@@ -1,3 +1,4 @@
+import { ShieldCheck } from 'lucide-react';
 import { about, facts } from '../data/site';
 import { Section } from './Section';
 
@@ -24,8 +25,12 @@ export default function About() {
               </div>
             ))}
           </div>
-          <p className="mt-3 rounded-2xl border border-dashed border-white/15 px-4 py-3 text-sm text-slate-300">
-            TODO : préciser l’établissement et les dates de la licence.
+          <p className="mt-3 flex gap-3 rounded-3xl border border-accent/25 bg-accent/[0.06] px-5 py-4 text-[15px] leading-relaxed text-slate-200">
+            <ShieldCheck size={18} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+            <span>
+              <span className="font-semibold text-white">Éthique : </span>
+              {about.ethics}
+            </span>
           </p>
         </div>
       </div>

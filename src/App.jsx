@@ -49,18 +49,16 @@ function App() {
         <Entries
           id="certificats"
           kicker="Certificats & CTF"
-          title="Ce que je pourrai faire vérifier."
-          intro="Les certificats et les CTF seront listés ici, avec un lien quand il existe."
+          title="Certifications et compétitions."
+          intro="Certifications obtenues et CTF disputés, avec un lien de vérification quand il existe."
           items={certifications}
-          empty="Aucun certificat ni CTF n’est publié pour l’instant."
         />
         <Entries
           id="writeups"
           kicker="Write-ups"
           title="Notes de résolution."
-          intro="Les comptes rendus seront publiés ici : titre, catégorie, date, tags et lien."
+          intro="Comptes rendus de challenges : démarche, outils et enseignements."
           items={writeups}
-          empty="Aucun write-up n’est publié pour l’instant."
         />
         <Contact />
       </main>

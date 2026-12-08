@@ -1,129 +1,105 @@
-import { useState } from 'react';
-import { Mail, Send } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, Copy, ExternalLink, Mail } from 'lucide-react';
 import { site } from '../data/site';
 import CvButton from './CvButton';
 import { Section } from './Section';
 
-function missingLabel(site) {
-  const items = [!site.github && 'GitHub', !site.linkedin && 'LinkedIn', !site.cv && 'le CV'].filter(Boolean);
-  if (items.length === 0) return '';
-  if (items.length === 1) return items[0];
-  return `${items.slice(0, -1).join(', ')} et ${items[items.length - 1]}`;
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.className = 'fixed -left-[9999px] opacity-0';
+  document.body.appendChild(area);
+  area.select();
+  const ok = document.execCommand('copy');
+  document.body.removeChild(area);
+  if (!ok) throw new Error('copy failed');
+}
+
+function ExternalCard({ href, badge, label, detail }) {
+  if (!href) return null;
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4"
+    >
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent/15 text-sm font-semibold text-accent">
+        {badge}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[15px] font-medium text-white">{label}</span>
+        {detail ? <span className="block truncate text-sm text-slate-400">{detail}</span> : null}
+      </span>
+      <ExternalLink size={16} className="shrink-0 text-slate-400" aria-hidden="true" />
+      <span className="sr-only"> (nouvel onglet)</span>
+    </a>
+  );
 }
 
 export default function Contact() {
-  const [hint, setHint] = useState(false);
+  const [status, setStatus] = useState('');
+  const timer = useRef(0);
 
-  function onSubmit(event) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const name = String(data.get('name') || '').trim();
-    const subject = String(data.get('subject') || '').trim();
-    const message = String(data.get('message') || '').trim();
-    const body = encodeURIComponent(`De : ${name}\n\n${message}`);
-    const topic = encodeURIComponent(subject || `Contact portfolio — ${name}`);
-    window.location.href = `mailto:${site.email}?subject=${topic}&body=${body}`;
-    setHint(true);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  async function onCopy() {
+    try {
+      await copyText(site.email);
+      setStatus('Adresse copiée.');
+    } catch {
+      setStatus('Copie impossible : sélectionnez l’adresse manuellement.');
+    }
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setStatus(''), 3000);
   }
+
+  const copied = status === 'Adresse copiée.';
 
   return (
     <Section
       id="contact"
       kicker="Contact"
-      title="Parlons d’un stage, d’un projet, d’une idée."
-      intro="Une question ou une opportunité ? Le formulaire ouvre votre client mail — rien n’est stocké ici."
+      title="Parlons d’un stage ou d’un projet."
+      intro="Le plus simple est de m’écrire directement. Je réponds par email."
     >
-      <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
-        <div className="space-y-3">
-          {missingLabel(site) ? (
-            <p className="rounded-2xl border border-dashed border-white/15 px-4 py-3 text-sm text-slate-300">
-              TODO : ajouter {missingLabel(site)}.
-            </p>
-          ) : null}
-          <CvButton className="glass lift inline-flex items-center gap-3 rounded-3xl px-5 py-4 text-sm text-white" />
-          <a
-            href={`mailto:${site.email}`}
-            className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4"
-          >
-            <span className="grid h-10 w-10 place-items-center rounded-2xl bg-accent/15 text-accent">
-              <Mail size={18} />
-            </span>
-            <span>
-              <span className="block text-xs uppercase tracking-[0.2em] text-slate-400">Email</span>
-              <span className="break-all text-sm text-white">{site.email}</span>
-            </span>
-          </a>
-          {site.github ? (
+      <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="glass rounded-[1.75rem] p-6 md:p-8">
+          <p className="text-xs uppercase tracking-[0.2em] text-slate-400">Email</p>
+          <p className="mt-3 select-all break-all font-mono text-lg text-white sm:text-xl">{site.email}</p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
-              href={site.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4"
+              href={`mailto:${site.email}`}
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-ink transition hover:brightness-110"
             >
-              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-accent/15 text-sm font-semibold text-accent">
-                GH
-              </span>
-              <span className="text-sm text-white">GitHub</span>
+              <Mail size={16} aria-hidden="true" />
+              Écrire un email
             </a>
-          ) : null}
-          {site.linkedin ? (
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4"
+            <button
+              type="button"
+              onClick={onCopy}
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-white/30"
             >
-              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-accent/15 text-sm font-semibold text-accent">
-                in
-              </span>
-              <span className="text-sm text-white">LinkedIn</span>
-            </a>
-          ) : null}
+              {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+              {copied ? 'Copié' : 'Copier'}
+              <span className="sr-only"> l’adresse email</span>
+            </button>
+          </div>
+          <p className="mt-3 min-h-6 text-[15px] text-slate-300" role="status" aria-live="polite">
+            {status}
+          </p>
         </div>
 
-        <form onSubmit={onSubmit} className="glass rounded-[1.75rem] p-6 md:p-8">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="block sm:col-span-1">
-              <span className="mb-2 block text-xs uppercase tracking-[0.2em] text-slate-400">Nom</span>
-              <input
-                required
-                name="name"
-                autoComplete="name"
-                className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-white transition focus:border-accent/60"
-              />
-            </label>
-            <label className="block sm:col-span-1">
-              <span className="mb-2 block text-xs uppercase tracking-[0.2em] text-slate-400">Sujet</span>
-              <input
-                required
-                name="subject"
-                autoComplete="off"
-                defaultValue="Stage cybersécurité"
-                className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-white transition focus:border-accent/60"
-              />
-            </label>
-          </div>
-          <label className="mt-4 block">
-            <span className="mb-2 block text-xs uppercase tracking-[0.2em] text-slate-400">Message</span>
-            <textarea
-              required
-              name="message"
-              rows={5}
-              autoComplete="off"
-              className="w-full resize-y rounded-2xl border border-white/10 bg-black/30 px-4 py-3 text-white transition focus:border-accent/60"
-            />
-          </label>
-          <button
-            type="submit"
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-ink transition hover:brightness-110"
-          >
-            Envoyer le message
-            <Send size={15} />
-          </button>
-          <p className={hint ? 'mt-3 text-sm text-slate-300' : 'sr-only'} role="status">
-            {hint ? `Si rien ne s’ouvre, écrivez directement à ${site.email}.` : ''}
-          </p>
-        </form>
+        <div className="space-y-3">
+          <ExternalCard href={site.github} badge="GH" label="GitHub" detail={site.github.replace(/^https?:\/\//, '')} />
+          <ExternalCard href={site.linkedin} badge="in" label="LinkedIn" />
+          <CvButton className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4 text-[15px] font-medium text-white" />
+        </div>
       </div>
     </Section>
   );

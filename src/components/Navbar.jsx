@@ -102,7 +102,7 @@ export default function Navbar({ activeId }) {
       {open ? (
         <div
           id={menuId}
-          className="mx-auto mt-2 max-w-6xl rounded-3xl border border-white/10 bg-[#070a12]/95 p-4 backdrop-blur-xl lg:hidden"
+          className="mx-auto mt-2 max-w-6xl rounded-3xl border border-white/10 bg-[#070a12] p-4 shadow-2xl shadow-black/60 lg:hidden"
         >
           <div className="flex flex-col gap-1">
             {nav.map((item) => {
