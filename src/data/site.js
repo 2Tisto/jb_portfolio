@@ -19,7 +19,6 @@ export const site = {
   cv: '',
   // Portrait (chemin ou URL). Vide = pas d’image.
   portrait: '',
-  learning: ['OSINT · cryptographie'],
   summary:
     'En troisième année de licence Informatique et Télécommunications au Bénin, je me forme à la sécurité offensive : OSINT, cryptographie et techniques Red Team.',
 };
@@ -29,8 +28,8 @@ export const about = {
     'Je construis ma pratique autour de la sécurité : comprendre un système, le tester, puis aider à le durcir.',
   paragraphs: [
     'Je m’intéresse aux systèmes qui tiennent sous contrainte : trafic réseau, sessions, chiffrement. J’apprends en construisant mes propres outils.',
-    'Je me suis d’abord tourné vers les métiers du SOC et de l’analyse sécurité. Aujourd’hui, je m’oriente vers la Red Team, la sécurité offensive, dont le test d’intrusion fait partie.',
-    'Je cherche un stage au sein d’une équipe sécurité, puis je prévois un master en cybersécurité.',
+    'Je me suis d’abord tourné vers les métiers du SOC et de l’analyse de sécurité. Aujourd’hui, je m’oriente vers la Red Team, la sécurité offensive, dont le test d’intrusion fait partie.',
+    'Je cherche un stage au sein d’une équipe de sécurité, puis je prévois un master en cybersécurité.',
   ],
   ethics:
     'Je pratique uniquement sur des labs, des CTF ou des systèmes pour lesquels j’ai une autorisation explicite.',

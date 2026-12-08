@@ -48,7 +48,7 @@ export default function Projects() {
       intro={
         hasLinks
           ? 'Chaque fiche résume le problème, ce qui a été fait et la stack utilisée, avec un lien quand il existe.'
-          : 'Chaque fiche résume le problème, ce qui a été fait et la stack utilisée. Les dépôts seront ajoutés au fil de leur publication.'
+          : 'Chaque fiche résume le problème, ce qui a été fait et la stack utilisée.'
       }
     >
       <div className="grid gap-4 md:grid-cols-3">

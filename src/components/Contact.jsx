@@ -71,7 +71,17 @@ export default function Contact() {
       <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="glass rounded-[1.75rem] p-6 md:p-8">
           <p className="text-xs uppercase tracking-[0.2em] text-slate-400">Email</p>
-          <p className="mt-3 select-all break-all font-mono text-lg text-white sm:text-xl">{site.email}</p>
+          <p className="mt-3 select-all font-mono text-base text-white sm:text-xl">
+            {site.email.includes('@') ? (
+              <>
+                {site.email.slice(0, site.email.indexOf('@') + 1)}
+                <wbr />
+                {site.email.slice(site.email.indexOf('@') + 1)}
+              </>
+            ) : (
+              site.email
+            )}
+          </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${site.email}`}

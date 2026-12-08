@@ -1,15 +1,14 @@
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { highlights, site } from '../data/site';
 import CvButton from './CvButton';
-import Typewriter from './Typewriter';
 
 export default function Hero() {
   return (
-    <section id="accueil" className="relative overflow-hidden pt-28 md:min-h-screen">
+    <section id="accueil" className="relative overflow-hidden pt-28 xl:min-h-screen">
       <div className="pointer-events-none absolute inset-0 mesh" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 dots opacity-40" aria-hidden="true" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 md:min-h-[calc(100vh-7rem)] md:grid-cols-[1.15fr_0.85fr] md:gap-12 md:px-8 md:pb-24 lg:gap-16">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 pb-16 md:px-8 xl:min-h-[calc(100vh-7rem)] xl:grid-cols-[1.15fr_0.85fr] xl:gap-16 xl:pb-24">
         <div className="rise min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             {site.availability ? (
@@ -21,7 +20,7 @@ export default function Hero() {
             <p className="rounded-full border border-white/10 px-3 py-1 text-xs text-slate-300">{site.location}</p>
           </div>
 
-          <h1 className="font-display mt-6 text-[clamp(1.875rem,8vw,3.5rem)] font-extrabold leading-[0.95] tracking-tight text-white">
+          <h1 className="font-display mt-6 text-[min(4.5rem,calc((100vw-2.75rem)/11.3))] xl:text-[3.25rem] font-extrabold leading-[0.95] tracking-tight text-white">
             <span className="block whitespace-nowrap">{site.firstName}</span>
             <span className="block whitespace-nowrap">{site.lastName}</span>
           </h1>
@@ -29,7 +28,8 @@ export default function Hero() {
           <p className="mt-5 max-w-xl text-lg font-medium leading-snug text-white sm:text-xl">{site.role}</p>
 
           <p className="mt-3 text-lg text-slate-300 sm:text-xl">
-            Je me forme à <Typewriter words={site.learning} className="font-semibold text-accent" />
+            Je me forme à l’<span className="font-semibold text-accent">OSINT</span> et à la{' '}
+            <span className="font-semibold text-accent">cryptographie</span>
           </p>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">{site.summary}</p>
@@ -53,7 +53,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <aside aria-label="En bref" className="rise relative">
+        <aside aria-label="En bref" className="rise relative w-full max-w-md xl:max-w-none">
           <div
             className="absolute -inset-px rounded-[1.4rem] bg-gradient-to-br from-accent/40 via-white/10 to-accent-2/30"
             aria-hidden="true"
