@@ -4,22 +4,39 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { SITE_URL } from './site.config.js'
 
-// Remplace __SITE_URL__ dans index.html et génère robots.txt et sitemap.xml.
+// Injecte l’URL publique du site dans index.html et génère robots.txt
+// (et sitemap.xml seulement si SITE_URL est définie).
 function siteUrl() {
   return {
     name: 'site-url',
-    transformIndexHtml: (html) => html.replaceAll('__SITE_URL__', SITE_URL),
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        if (SITE_URL) {
+          return html
+            .replace(/\s*<!-- site-url:(start|end) -->/g, '')
+            .replaceAll('__SITE_URL__', SITE_URL)
+        }
+        return html
+          .replace(/\s*<!-- site-url:start -->[\s\S]*?<!-- site-url:end -->/g, '')
+          .replaceAll('__SITE_URL__', '')
+      },
+    },
     generateBundle() {
       this.emitFile({
         type: 'asset',
         fileName: 'robots.txt',
-        source: `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+        source: SITE_URL
+          ? `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
+          : `User-agent: *\nAllow: /\n`,
       })
-      this.emitFile({
-        type: 'asset',
-        fileName: 'sitemap.xml',
-        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${SITE_URL}/</loc>\n  </url>\n</urlset>\n`,
-      })
+      if (SITE_URL) {
+        this.emitFile({
+          type: 'asset',
+          fileName: 'sitemap.xml',
+          source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${SITE_URL}/</loc>\n  </url>\n</urlset>\n`,
+        })
+      }
     },
   }
 }
