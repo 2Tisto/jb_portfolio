@@ -27,9 +27,9 @@ export default function Contact() {
     >
       <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
         <div className="space-y-3">
-          {!site.cv ? (
+          {!site.github && !site.linkedin && !site.cv ? (
             <p className="rounded-2xl border border-dashed border-white/15 px-4 py-3 text-sm text-slate-300">
-              TODO : ajouter le CV.
+              TODO : ajouter GitHub, LinkedIn et le CV.
             </p>
           ) : null}
           <a
@@ -51,16 +51,10 @@ export default function Contact() {
               rel="noopener noreferrer"
               className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4"
             >
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent/15 text-sm font-semibold text-accent">
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-accent/15 text-sm font-semibold text-accent">
                 GH
               </span>
-              <span>
-                <span className="block text-sm text-white">
-                  GitHub
-                  <span className="sr-only"> (nouvel onglet)</span>
-                </span>
-                <span className="block text-xs text-slate-400">github.com/2Tisto</span>
-              </span>
+              <span className="text-sm text-white">GitHub</span>
             </a>
           ) : null}
           {site.linkedin ? (
@@ -70,16 +64,10 @@ export default function Contact() {
               rel="noopener noreferrer"
               className="glass lift flex items-center gap-3 rounded-3xl px-5 py-4"
             >
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-accent/15 text-sm font-semibold text-accent">
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-accent/15 text-sm font-semibold text-accent">
                 in
               </span>
-              <span>
-                <span className="block text-sm text-white">
-                  LinkedIn
-                  <span className="sr-only"> (nouvel onglet)</span>
-                </span>
-                <span className="block break-all text-xs text-slate-400">jean-baptiste-vignonfodo</span>
-              </span>
+              <span className="text-sm text-white">LinkedIn</span>
             </a>
           ) : null}
         </div>

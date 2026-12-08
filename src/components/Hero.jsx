@@ -49,28 +49,6 @@ export default function Hero() {
               <Mail size={16} aria-hidden="true" />
               Me contacter
             </a>
-            {site.github ? (
-              <a
-                href={site.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-2 text-sm text-slate-300 hover:text-white"
-              >
-                GitHub
-                <span className="sr-only"> (nouvel onglet)</span>
-              </a>
-            ) : null}
-            {site.linkedin ? (
-              <a
-                href={site.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-2 text-sm text-slate-300 hover:text-white"
-              >
-                LinkedIn
-                <span className="sr-only"> (nouvel onglet)</span>
-              </a>
-            ) : null}
             {site.cv ? (
               <a
                 href={site.cv}

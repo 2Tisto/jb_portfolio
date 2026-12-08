@@ -7,7 +7,7 @@ export default function Footer() {
         <p>
           © {new Date().getFullYear()} {site.name}
         </p>
-        <p>Cotonou · Cybersécurité · OSINT</p>
+        <p>Cybersécurité · OSINT · Stage 2026</p>
       </div>
     </footer>
   );

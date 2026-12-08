@@ -1,16 +1,12 @@
-import { Brain, Braces, Code2, Cpu, Network, Server, Shield, Terminal } from 'lucide-react';
+import { Code2, Network, Server, Shield } from 'lucide-react';
 import { skills } from '../data/site';
 import { Pill, Section } from './Section';
 
 const icons = {
   Cybersécurité: Shield,
-  Linux: Terminal,
-  Réseaux: Network,
-  'C++': Cpu,
-  Python: Braces,
   'Java / Spring': Server,
   'PHP / Laravel': Code2,
-  'Intelligence artificielle': Brain,
+  'C++ & réseau': Network,
 };
 
 export default function Expertises() {
@@ -19,7 +15,7 @@ export default function Expertises() {
       id="competences"
       kicker="Compétences"
       title="Ce que je pratique."
-      intro="La cybersécurité reste le centre. Linux, les réseaux, Python et le backend Java, PHP et C++ sont les bases. L’IA générative vient en appui."
+      intro="La cybersécurité est le centre. Le développement web et le C++ réseau sont les bases avec lesquelles je la travaille."
     >
       <div className="grid gap-4 sm:grid-cols-2">
         {skills.map((skill) => {
