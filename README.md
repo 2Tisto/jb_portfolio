@@ -30,10 +30,12 @@ des entrées.
 ## URL publique du site (`SITE_URL`)
 
 L’URL publique sert à l’URL canonique, à `og:url`, aux images de partage
-(en URL absolue), à `robots.txt` et à `sitemap.xml`. Elle se règle uniquement par la
-variable d’environnement `SITE_URL`, lue au moment du build (voir `site.config.js`).
+(en URL absolue), à `robots.txt` et à `sitemap.xml`.
 
-Tant que `SITE_URL` n’est pas définie :
+Par défaut, c’est `https://jbportfolio-tau.vercel.app` (voir `site.config.js`). La
+variable d’environnement `SITE_URL`, lue au moment du build, est prioritaire.
+
+Si l’URL est vide :
 
 - pas de balise canonique, pas d’`og:url` ni d’URL dans les données structurées ;
 - image de partage en chemin relatif (`/og.png`) ;
@@ -47,5 +49,6 @@ de sortie (`dist`) et les en-têtes de sécurité (Content-Security-Policy,
 X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-Frame-Options).
 
 1. Importer le dépôt dans Vercel.
-2. Dans les paramètres du projet, ajouter la variable d’environnement `SITE_URL`
-   avec l’URL publique définitive, puis relancer un déploiement.
+2. Facultatif : pour utiliser une autre URL publique, ajouter la variable
+   d’environnement `SITE_URL` dans les paramètres du projet, puis relancer un
+   déploiement.
