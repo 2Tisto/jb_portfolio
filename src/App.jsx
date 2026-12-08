@@ -40,7 +40,7 @@ function App() {
   return (
     <div className="relative min-h-screen overflow-x-hidden">
       <Navbar activeId={activeId} />
-      <main>
+      <main id="contenu" tabIndex={-1} className="outline-none">
         <Hero />
         <About />
         <Expertises />

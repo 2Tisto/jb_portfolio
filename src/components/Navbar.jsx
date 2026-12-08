@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { nav, site } from '../data/site';
 
 export default function Navbar({ activeId }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuId = useId();
+  const toggleRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -20,10 +22,30 @@ export default function Navbar({ activeId }) {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  useEffect(() => {
+    const onResize = () => {
+      if (window.matchMedia('(min-width: 768px)').matches) setOpen(false);
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-5">
       <a
-        href="#accueil"
+        href="#contenu"
         className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-ink"
       >
         Aller au contenu
@@ -47,6 +69,7 @@ export default function Navbar({ activeId }) {
               <a
                 key={item.href}
                 href={item.href}
+                aria-current={current ? 'true' : undefined}
                 className={`rounded-full px-3.5 py-1.5 text-sm transition ${
                   current ? 'bg-white text-ink' : 'text-slate-300 hover:text-white'
                 }`}
@@ -64,9 +87,11 @@ export default function Navbar({ activeId }) {
         </div>
 
         <button
+          ref={toggleRef}
           type="button"
-          className="grid h-10 w-10 place-items-center rounded-full text-white md:hidden"
+          className="grid h-11 w-11 place-items-center rounded-full text-white md:hidden"
           aria-expanded={open}
+          aria-controls={menuId}
           aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
           onClick={() => setOpen((v) => !v)}
         >
@@ -75,18 +100,25 @@ export default function Navbar({ activeId }) {
       </nav>
 
       {open ? (
-        <div className="mx-auto mt-2 max-w-5xl rounded-3xl border border-white/10 bg-[#070a12]/95 p-4 backdrop-blur-xl md:hidden">
+        <div
+          id={menuId}
+          className="mx-auto mt-2 max-w-5xl rounded-3xl border border-white/10 bg-[#070a12]/95 p-4 backdrop-blur-xl md:hidden"
+        >
           <div className="flex flex-col gap-1">
-            {nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="rounded-2xl px-4 py-3 text-base text-white"
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </a>
-            ))}
+            {nav.map((item) => {
+              const current = activeId === item.href.slice(1);
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-current={current ? 'true' : undefined}
+                  className={`rounded-2xl px-4 py-3 text-base ${current ? 'bg-white text-ink' : 'text-white'}`}
+                  onClick={() => setOpen(false)}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </div>
         </div>
       ) : null}

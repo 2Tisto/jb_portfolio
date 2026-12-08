@@ -11,6 +11,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   body {
@@ -19,6 +20,11 @@
 
   ::selection {
     @apply bg-accent text-ink;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
   }
 }
 
@@ -59,5 +65,20 @@
 @keyframes blink {
   50% {
     opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .lift,
+  .lift:hover {
+    transform: none;
+  }
+
+  .cursor-blink::after {
+    animation: none;
   }
 }
