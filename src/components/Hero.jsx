@@ -1,84 +1,91 @@
-import { ArrowUpRight, Download, Mail } from 'lucide-react';
-import { site } from '../data/site';
-import Typewriter from './Typewriter';
+import { ArrowUpRight, Mail } from 'lucide-react';
+import { profile, site } from '../data/site';
+import CvButton from './CvButton';
+
+const step = (n) => ({ '--delay': `${n * 80}ms` });
 
 export default function Hero() {
   return (
-    <section id="accueil" className="relative min-h-screen overflow-hidden pt-28">
-      <div className="pointer-events-none absolute inset-0 mesh" />
-      <div className="pointer-events-none absolute inset-0 dots opacity-40" />
+    <section id="accueil" className="relative overflow-hidden pb-4 pt-28 md:pb-6 md:pt-32">
+      <div className="halo pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="relative mx-auto grid min-h-[calc(100vh-7rem)] max-w-6xl items-center gap-12 px-5 pb-16 md:grid-cols-2 md:px-8 lg:gap-16">
-        <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
-            {site.availability}
-          </div>
+      <div className="relative mx-auto grid max-w-page gap-12 px-5 md:px-8 lg:grid-cols-12 lg:items-center lg:gap-8">
+        <div className="min-w-0 lg:col-span-7">
+          {site.availability ? (
+            <p
+              className="rise inline-flex items-center gap-2 rounded-badge border border-line bg-surface px-2.5 py-1 font-mono text-xs text-text"
+              style={step(0)}
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-phosphor" aria-hidden="true" />
+              {site.availability}
+            </p>
+          ) : null}
 
-          <h1 className="font-display mt-6 text-5xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl">
-            {site.firstName}
-            <br />
-            {site.lastName}
+          <h1 className="rise text-h1 text-text" style={step(1)}>
+            <span className="block whitespace-nowrap">{site.firstName}</span>
+            <span className="block whitespace-nowrap">{site.lastName}</span>
           </h1>
 
-          <p className="mt-6 text-lg text-slate-300 sm:text-xl">
-            Je m&apos;intéresse à{' '}
-            <Typewriter words={site.roles} className="font-semibold text-accent" />
+          <p className="rise mt-6 max-w-xl font-mono text-sm leading-relaxed text-signal sm:text-[15px]" style={step(2)}>
+            {site.role}
           </p>
 
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-400 sm:text-lg">
-            Étudiant en informatique, je construis du backend et j&apos;apprends à le sécuriser. Curieux, orienté
-            pratique, prêt pour un stage en 2026.
+          <p className="rise mt-4 max-w-xl text-[17px] leading-relaxed text-text" style={step(3)}>
+            {site.tagline}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="rise mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" style={step(4)}>
             <a
               href="#projets"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-ink transition hover:brightness-110"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-btn bg-signal px-5 text-sm font-semibold text-ink transition hover:brightness-110 sm:w-auto"
             >
               Voir mes projets
-              <ArrowUpRight size={16} />
+              <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" />
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:border-white/30"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-btn border border-line px-5 text-sm font-semibold text-text transition hover:border-signal/40 sm:w-auto"
             >
-              <Mail size={16} />
+              <Mail size={18} strokeWidth={1.5} aria-hidden="true" />
               Me contacter
             </a>
-            {site.cv ? (
-              <a href={site.cv} className="inline-flex items-center gap-2 px-2 text-sm text-slate-400 hover:text-white">
-                <Download size={16} />
-                Télécharger mon CV
-              </a>
-            ) : null}
+            <CvButton className="inline-flex h-11 items-center gap-2 px-2 text-sm text-muted hover:text-text" />
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-md">
-          <div className="absolute -right-6 -top-6 h-28 w-28 rounded-full bg-accent/20 blur-3xl" />
-          <div className="absolute -bottom-8 -left-8 h-32 w-32 rounded-full bg-accent-2/25 blur-3xl" />
-
-          <div className="glass lift relative overflow-hidden rounded-[2rem] p-3">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.6rem] bg-gradient-to-br from-[#142033] via-[#0c1524] to-[#071018]">
+        <aside aria-label="Profil" className="rise min-w-0 lg:col-span-5" style={step(3)}>
+          <div className="overflow-hidden rounded-card border border-line bg-surface">
+            <div className="flex h-11 items-center gap-2 border-b border-line px-4">
+              <span className="h-2.5 w-2.5 rounded-full bg-line" aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rounded-full bg-line" aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rounded-full bg-line" aria-hidden="true" />
+              <span className="ml-2 font-mono text-xs text-muted">profil.txt</span>
+            </div>
+            <div className="terminal-scan px-5 py-6 sm:px-7 sm:py-8">
               {site.portrait ? (
-                <img src={site.portrait} alt={site.name} className="h-full w-full object-cover" />
-              ) : (
-                <div className="flex h-full flex-col items-center justify-center">
-                  <span className="font-display text-7xl font-extrabold text-white/90">{site.short}</span>
-                  <span className="mt-3 text-sm tracking-[0.25em] text-slate-400 uppercase">Portfolio</span>
-                </div>
-              )}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
-            </div>
-            <div className="absolute left-6 top-8 rounded-full border border-white/10 bg-[#070a12]/80 px-3 py-1.5 text-xs text-white backdrop-blur">
-              Backend · Cybersécurité
-            </div>
-            <div className="absolute bottom-8 right-6 rounded-full border border-white/10 bg-[#070a12]/80 px-3 py-1.5 text-xs text-white backdrop-blur">
-              Stage 2026
+                <img
+                  src={site.portrait}
+                  alt={`Portrait de ${site.name}`}
+                  className="mb-6 aspect-[4/3] w-full rounded-card object-cover"
+                />
+              ) : null}
+              <dl className="font-mono text-[15px] leading-relaxed sm:text-base">
+                {profile.map((row) => (
+                  <div
+                    key={row.key}
+                    className="grid grid-cols-[6.75rem_1fr] gap-x-3 border-b border-line/70 py-3 first:pt-0 sm:grid-cols-[8rem_1fr]"
+                  >
+                    <dt className="text-muted">{row.key}&nbsp;:</dt>
+                    <dd className={row.accent ? 'font-medium text-signal' : 'text-text'}>{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-5 font-mono text-[15px] text-text sm:text-base" aria-hidden="true">
+                <span className="text-phosphor">$</span> <span className="caret" />
+              </p>
             </div>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
   );

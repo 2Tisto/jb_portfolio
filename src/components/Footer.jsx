@@ -1,13 +1,18 @@
+import { ArrowUp } from 'lucide-react';
 import { site } from '../data/site';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 py-8">
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-5 text-sm text-slate-500 md:flex-row md:items-center md:px-8">
+    <footer className="border-t border-line py-6">
+      <div className="mx-auto flex max-w-page flex-col gap-2 px-5 text-[15px] text-muted md:flex-row md:items-center md:justify-between md:gap-6 md:px-8">
         <p>
           © {new Date().getFullYear()} {site.name}
         </p>
-        <p className="text-slate-600">Backend · Cybersécurité · Stage 2026</p>
+        <p>Pratique sur labs, CTF et systèmes autorisés uniquement.</p>
+        <a href="#accueil" className="inline-flex items-center gap-1.5 text-text hover:text-signal">
+          Haut de page
+          <ArrowUp size={16} strokeWidth={1.5} aria-hidden="true" />
+        </a>
       </div>
     </footer>
   );
