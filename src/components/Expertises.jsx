@@ -31,7 +31,7 @@ export default function Expertises() {
         {skills.map((skill) => {
           const Icon = icons[skill.name] ?? Shield;
           return (
-            <article key={skill.name} className="glass rounded-card p-6">
+            <article key={skill.name} className="glass min-w-0 rounded-card p-6">
               <div className="flex items-center gap-3">
                 <span className="grid h-10 w-10 place-items-center rounded-btn border border-line bg-surface-2 text-signal">
                   <Icon size={18} strokeWidth={1.5} aria-hidden="true" />

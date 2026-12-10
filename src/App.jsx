@@ -8,7 +8,7 @@ import Projects from './components/Projects';
 import Entries from './components/Entries';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import { certifications, nav, writeups } from './data/site';
+import { nav, proofGroups, writeups } from './data/site';
 
 function App() {
   const [activeId, setActiveId] = useState('accueil');
@@ -57,8 +57,7 @@ function App() {
           id="preuves"
           kicker="Preuves"
           title="Certifications et compétitions."
-          intro="Certifications obtenues et CTF disputés, avec un lien de vérification quand il existe."
-          items={certifications}
+          groups={proofGroups}
         />
         <Entries
           id="writeups"
@@ -73,7 +72,7 @@ function App() {
       {showTop ? (
         <a
           href="#accueil"
-          className="fixed bottom-6 right-6 z-40 grid h-11 w-11 place-items-center rounded-btn bg-signal text-ink transition hover:brightness-110"
+          className="fixed bottom-6 right-6 z-40 hidden h-11 w-11 place-items-center rounded-btn bg-signal text-ink transition hover:brightness-110 md:grid"
           aria-label="Retour en haut"
         >
           <ArrowUp size={18} strokeWidth={1.5} />
