@@ -113,8 +113,70 @@ export const projects = [
   },
 ];
 
-// Preuves : { status, title, category (plateforme ou événement), date, href }. Tableau vide = section et lien de menu masqués.
-export const certifications = [];
+// Preuves, regroupées par catégorie. Chaque entrée : { title, issuer, distinction, date, id, url }.
+// distinction : « Participation » ou « Réussite » (CTF) ; vide pour les certifications.
+// url : lien de vérification ; vide = la ligne n’est pas un lien. Un champ vide n’est pas affiché.
+// Aucun groupe = section et lien de menu masqués.
+export const proofGroups = [
+  {
+    label: 'CTF',
+    items: [
+      {
+        title: 'L3MON CTF 2026',
+        issuer: 'TIFAC-CORE in Cyber Security',
+        distinction: 'Participation',
+        date: 'nov. 2026',
+        id: 'L3M0N26-PAR-FPYFQ',
+        url: '',
+      },
+      {
+        title: 'CSCTF 2026 : Total Warfare',
+        issuer: 'Chronos Security',
+        distinction: 'Réussite',
+        date: 'nov. 2026',
+        id: 'csctf2026-302898a5283f5d2a',
+        url: '',
+      },
+      {
+        title: 'HackTheWeb 2026',
+        issuer: 'Peshawar Pentesters',
+        distinction: 'Participation',
+        date: 'déc. 2026',
+        id: '',
+        url: '',
+      },
+    ],
+  },
+  {
+    label: 'Certifications',
+    items: [
+      {
+        title: 'Linux Essentials',
+        issuer: 'Cisco Networking Academy',
+        distinction: '',
+        date: 'août 2026',
+        id: '23493ab3-cec0-408d-ac59-d84f8675330e',
+        url: '',
+      },
+      {
+        title: 'Networking Basics',
+        issuer: 'Cisco Networking Academy',
+        distinction: '',
+        date: 'août 2026',
+        id: '0b4cf655-f0fe-4ae7-b9d0-a96f03ee6b2f',
+        url: '',
+      },
+      {
+        title: 'Python Fundamentals',
+        issuer: 'Kaggle',
+        distinction: '',
+        date: 'avr. 2026',
+        id: '',
+        url: '',
+      },
+    ],
+  },
+];
 
 // Write-ups : { title, category, date, tags: [], href }. Tableau vide = section et lien de menu masqués.
 export const writeups = [];
@@ -125,7 +187,7 @@ const allNav = [
   { href: '#apropos', label: 'À propos' },
   { href: '#competences', label: 'Compétences' },
   { href: '#projets', label: 'Projets' },
-  { href: '#preuves', label: 'Preuves', show: certifications.length > 0 },
+  { href: '#preuves', label: 'Preuves', show: proofGroups.some((group) => group.items.length > 0) },
   { href: '#writeups', label: 'Write-ups', show: writeups.length > 0 },
   { href: '#contact', label: 'Contact' },
 ];

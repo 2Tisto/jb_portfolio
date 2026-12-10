@@ -8,7 +8,7 @@ import Projects from './components/Projects';
 import Entries from './components/Entries';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import { certifications, nav, writeups } from './data/site';
+import { nav, proofGroups, writeups } from './data/site';
 
 function App() {
   const [activeId, setActiveId] = useState('accueil');
@@ -57,8 +57,7 @@ function App() {
           id="preuves"
           kicker="Preuves"
           title="Certifications et compétitions."
-          intro="Certifications obtenues et CTF disputés, avec un lien de vérification quand il existe."
-          items={certifications}
+          groups={proofGroups}
         />
         <Entries
           id="writeups"
