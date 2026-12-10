@@ -7,7 +7,7 @@ export function Section({ id, kicker, title, intro, note, children }) {
 
   return (
     <section id={id} className="relative scroll-mt-20 py-20">
-      <div ref={ref} data-reveal="shown" className="mx-auto max-w-page px-5 md:px-8">
+      <div ref={ref} data-reveal="shown" className="mx-auto max-w-page pl-5 pr-20 md:pl-8 xl:pr-8">
         {kicker ? (
           <p className="flex items-baseline gap-3 font-mono text-label font-medium uppercase text-muted">
             {number ? <span className="text-signal">{number}</span> : null}
