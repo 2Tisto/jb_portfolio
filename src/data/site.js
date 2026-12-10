@@ -40,6 +40,10 @@ export const facts = [
   { label: 'Filière', value: 'Informatique et télécommunications' },
   { label: 'Établissement', value: '' },
   { label: 'Ensuite', value: 'Master en cybersécurité' },
+  {
+    label: 'Engagement',
+    value: 'Chef du pôle Cybersécurité, Digital Innovation Club (DIC) de l’INSTI Lokossa, depuis avril 2026',
+  },
 ];
 
 // Lignes du terminal profil.txt du hero (clé : valeur). Faits déjà présents sur le site uniquement.
